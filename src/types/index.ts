@@ -156,7 +156,16 @@ export interface CommunityPost {
   userName: string;
   userBadge: string;
   userAvatar: string;
+  mountainId?: string;
   mountainTagged?: string;
+  routeTaken?: string;
+  hikeDate?: string;
+  duration?: string;
+  rating?: number;
+  difficultyFelt?: 'Mudah' | 'Sedang' | 'Menantang' | 'Ekstrem';
+  isSummitSuccess?: boolean;
+  waterSourceCondition?: string;
+  tips?: string;
   title: string;
   content: string;
   imageUrl?: string;

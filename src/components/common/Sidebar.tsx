@@ -76,7 +76,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     {
       group: 'Komunitas & Prestasi',
       items: [
-        { id: 'community', label: 'Komunitas Pendaki', icon: Users },
+        { id: 'community', label: 'Cerita & Pengalaman Pendaki', icon: Users },
         { id: 'moments', label: 'Summit Moments Galeri', icon: Camera },
         { id: 'achievements', label: 'Summit Badges', icon: Award },
         { id: 'profile', label: 'Profil Pendaki', icon: User },

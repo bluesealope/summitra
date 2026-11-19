@@ -19,10 +19,19 @@ import {
   Check,
   XCircle,
   AlertTriangle,
-  Building
+  Building,
+  Heart,
+  MessageSquare,
+  Star,
+  Lightbulb,
+  Droplets,
+  X,
+  Users,
+  Image as ImageIcon
 } from 'lucide-react';
 import { INDONESIA_MOUNTAINS } from '../../data/mountains';
 import { usePlanner } from '../../context/PlannerContext';
+import { useAuth } from '../../context/AuthContext';
 
 interface MountainDetailProps {
   mountainId: string;
@@ -35,7 +44,15 @@ export const MountainDetail: React.FC<MountainDetailProps> = ({
   setActivePage,
   setSelectedMountainId
 }) => {
-  const { addPassportStamp } = usePlanner();
+  const { profile } = useAuth();
+  const { 
+    addPassportStamp, 
+    communityPosts, 
+    addCommunityPost, 
+    likeCommunityPost, 
+    addCommentToPost 
+  } = usePlanner();
+
   const [showPassportModal, setShowPassportModal] = useState(false);
   const [hikeDate, setHikeDate] = useState(new Date().toISOString().split('T')[0]);
   const [routeTaken, setRouteTaken] = useState('');
@@ -43,6 +60,64 @@ export const MountainDetail: React.FC<MountainDetailProps> = ({
 
   const mountain = INDONESIA_MOUNTAINS.find(m => m.id === mountainId) || INDONESIA_MOUNTAINS[0];
   const primaryRoute = mountain.routes[0];
+
+  // Mountain Experience Story State
+  const [showStoryModal, setShowStoryModal] = useState(false);
+  const [storyTitle, setStoryTitle] = useState('');
+  const [storyContent, setStoryContent] = useState('');
+  const [storyRoute, setStoryRoute] = useState(mountain.routes[0]?.name || '');
+  const [storyHikeDate, setStoryHikeDate] = useState('Agustus 2026');
+  const [storyDuration, setStoryDuration] = useState('2 Hari 1 Malam');
+  const [storyIsSummit, setStoryIsSummit] = useState(true);
+  const [storyRating, setStoryRating] = useState(5);
+  const [storyDifficulty, setStoryDifficulty] = useState<'Mudah' | 'Sedang' | 'Menantang' | 'Ekstrem'>('Sedang');
+  const [storyWater, setStoryWater] = useState('');
+  const [storyTips, setStoryTips] = useState('');
+  const [storyImage, setStoryImage] = useState('');
+  const [commentInputs, setCommentInputs] = useState<{ [key: string]: string }>({});
+
+  const mountainStories = communityPosts.filter(
+    p => p.mountainId === mountain.id || p.mountainTagged?.toLowerCase().includes(mountain.name.toLowerCase())
+  );
+
+  const handleCreateStory = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!storyTitle.trim() || !storyContent.trim()) return;
+
+    addCommunityPost({
+      userId: profile?.id || 'user-me',
+      userName: profile?.fullName || 'Arya Bramantyo',
+      userBadge: profile?.stats?.totalSummits ? `${profile.stats.totalSummits} Puncak Terjamah` : 'Summit Explorer',
+      userAvatar: profile?.avatarUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
+      mountainId: mountain.id,
+      mountainTagged: mountain.name,
+      routeTaken: storyRoute.trim() || undefined,
+      hikeDate: storyHikeDate.trim() || undefined,
+      duration: storyDuration,
+      rating: storyRating,
+      difficultyFelt: storyDifficulty,
+      isSummitSuccess: storyIsSummit,
+      waterSourceCondition: storyWater.trim() || undefined,
+      tips: storyTips.trim() || undefined,
+      title: storyTitle.trim(),
+      content: storyContent.trim(),
+      imageUrl: storyImage.trim() || undefined
+    });
+
+    setStoryTitle('');
+    setStoryContent('');
+    setStoryWater('');
+    setStoryTips('');
+    setStoryImage('');
+    setShowStoryModal(false);
+  };
+
+  const handleSendComment = (postId: string) => {
+    const text = commentInputs[postId];
+    if (!text || !text.trim()) return;
+    addCommentToPost(postId, text);
+    setCommentInputs(prev => ({ ...prev, [postId]: '' }));
+  };
 
   const handleAddToPassport = (e: React.FormEvent) => {
     e.preventDefault();
@@ -430,6 +505,459 @@ export const MountainDetail: React.FC<MountainDetailProps> = ({
         </div>
 
       </div>
+
+      {/* ======================================================== */}
+      {/* SECTION: CERITA & PENGALAMAN PENDAKI DI GUNUNG INI      */}
+      {/* ======================================================== */}
+      <section className="space-y-6 pt-10 border-t border-sage-200/60 dark:border-summitDark-border">
+        
+        {/* Section Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-black tracking-widest text-sage uppercase">
+              <Users className="w-4 h-4" />
+              <span>Catatan Lapangan & Suara Pendaki</span>
+            </div>
+            <h3 className="font-display text-2xl sm:text-3xl font-black uppercase text-forest dark:text-cream">
+              Cerita & Pengalaman di {mountain.name}
+            </h3>
+            <p className="text-xs text-summitDark/70 dark:text-cream/70">
+              Kisah nyata, tips sumber air, suka-duka di trek, dan dokumentasi langsung dari mereka yang pernah menjejakkan kaki di sini.
+            </p>
+          </div>
+
+          <button
+            onClick={() => setShowStoryModal(true)}
+            className="px-5 py-3 rounded-2xl bg-forest dark:bg-sage text-cream dark:text-summitDark font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md hover:bg-forest-600 transition-colors self-start sm:self-auto shrink-0"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Bagikan Pengalamanmu</span>
+          </button>
+        </div>
+
+        {/* Stories List / Empty State */}
+        {mountainStories.length === 0 ? (
+          <div className="p-10 text-center rounded-3xl bg-white dark:bg-summitDark-card border border-dashed border-sage-300 dark:border-summitDark-border space-y-3">
+            <Users className="w-10 h-10 text-sage mx-auto opacity-50" />
+            <h4 className="font-display font-bold text-base text-forest dark:text-cream">
+              Belum ada cerita pengalaman untuk {mountain.name}
+            </h4>
+            <p className="text-xs text-summitDark/60 dark:text-cream/60 max-w-md mx-auto">
+              Pernah mendaki gunung ini? Jadilah orang pertama yang menceritakan perjuangan dan keindahan rute ini untuk menginspirasi pendaki lain!
+            </p>
+            <button
+              onClick={() => setShowStoryModal(true)}
+              className="px-5 py-2.5 rounded-xl bg-forest dark:bg-sage text-cream dark:text-summitDark font-bold text-xs uppercase"
+            >
+              + Tulis Cerita Pertama
+            </button>
+          </div>
+        ) : (
+          <div className="space-y-6">
+            {mountainStories.map((post) => (
+              <article
+                key={post.id}
+                className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-summitDark-card border border-sage-200/60 dark:border-summitDark-border shadow-soft space-y-5"
+              >
+                {/* Author Header */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-center gap-3.5">
+                    <img 
+                      src={post.userAvatar} 
+                      alt={post.userName}
+                      className="w-11 h-11 rounded-2xl object-cover border border-sage/40"
+                    />
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <h4 className="font-display font-bold text-sm text-forest dark:text-cream">
+                          {post.userName}
+                        </h4>
+                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-sage/20 text-forest dark:text-sage-300">
+                          {post.userBadge}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-summitDark/50 dark:text-cream/50 mt-0.5">
+                        {post.createdAt}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    {post.isSummitSuccess && (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        <span>Berhasil Summit</span>
+                      </span>
+                    )}
+                    {post.rating && (
+                      <div className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-[11px] font-bold">
+                        <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+                        <span>{post.rating}.0 / 5.0</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Badges / Meta */}
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  {post.routeTaken && (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-cream dark:bg-summitDark-light text-summitDark dark:text-cream border border-sage-200 dark:border-summitDark-border font-medium">
+                      <MapPin className="w-3 h-3 text-sage" />
+                      <span>{post.routeTaken}</span>
+                    </span>
+                  )}
+                  {post.hikeDate && (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-cream dark:bg-summitDark-light text-summitDark/70 dark:text-cream/70 text-[11px]">
+                      <Calendar className="w-3 h-3 text-sage" />
+                      <span>{post.hikeDate}</span>
+                    </span>
+                  )}
+                  {post.duration && (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-cream dark:bg-summitDark-light text-summitDark/70 dark:text-cream/70 text-[11px]">
+                      <Clock className="w-3 h-3 text-sage" />
+                      <span>{post.duration}</span>
+                    </span>
+                  )}
+                  {post.difficultyFelt && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-cream dark:bg-summitDark-light text-summitDark/70 dark:text-cream/70 text-[11px]">
+                      <Flame className="w-3 h-3 text-amber-500" />
+                      <span>Medan: {post.difficultyFelt}</span>
+                    </span>
+                  )}
+                </div>
+
+                {/* Title & Content */}
+                <div className="space-y-2">
+                  <h4 className="font-display text-lg font-bold text-forest dark:text-cream">
+                    {post.title}
+                  </h4>
+                  <p className="text-xs sm:text-sm text-summitDark/80 dark:text-cream/80 leading-relaxed whitespace-pre-line">
+                    {post.content}
+                  </p>
+                </div>
+
+                {/* Tips & Water Source */}
+                {(post.tips || post.waterSourceCondition) && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    {post.tips && (
+                      <div className="p-3.5 rounded-2xl bg-amber-500/10 dark:bg-amber-500/5 border border-amber-500/20 text-xs space-y-1">
+                        <div className="flex items-center gap-1.5 font-bold text-amber-700 dark:text-amber-400">
+                          <Lightbulb className="w-3.5 h-3.5 shrink-0" />
+                          <span>Tips untuk Pendaki Lain:</span>
+                        </div>
+                        <p className="text-[11px] text-summitDark/80 dark:text-cream/80 leading-relaxed">
+                          {post.tips}
+                        </p>
+                      </div>
+                    )}
+
+                    {post.waterSourceCondition && (
+                      <div className="p-3.5 rounded-2xl bg-sky-500/10 dark:bg-sky-500/5 border border-sky-500/20 text-xs space-y-1">
+                        <div className="flex items-center gap-1.5 font-bold text-sky-700 dark:text-sky-400">
+                          <Droplets className="w-3.5 h-3.5 shrink-0" />
+                          <span>Kondisi Sumber Air:</span>
+                        </div>
+                        <p className="text-[11px] text-summitDark/80 dark:text-cream/80 leading-relaxed">
+                          {post.waterSourceCondition}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Image */}
+                {post.imageUrl && (
+                  <div className="rounded-2xl overflow-hidden max-h-[380px] border border-sage-200 dark:border-summitDark-border shadow-sm">
+                    <img
+                      src={post.imageUrl}
+                      alt={post.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                )}
+
+                {/* Actions: Like & Comments */}
+                <div className="flex items-center gap-6 pt-3 border-t border-sage-100 dark:border-summitDark-border text-xs">
+                  <button
+                    onClick={() => likeCommunityPost(post.id)}
+                    className={`flex items-center gap-1.5 font-bold transition-colors ${
+                      post.isLiked ? 'text-rose-600' : 'text-summitDark/60 dark:text-cream/60 hover:text-rose-600'
+                    }`}
+                  >
+                    <Heart className={`w-4 h-4 ${post.isLiked ? 'fill-rose-600 text-rose-600' : ''}`} />
+                    <span>{post.likes} Respek</span>
+                  </button>
+
+                  <div className="flex items-center gap-1.5 text-summitDark/60 dark:text-cream/60 font-medium">
+                    <MessageSquare className="w-4 h-4 text-sage" />
+                    <span>{post.comments.length} Komentar & Tanya Jawab</span>
+                  </div>
+                </div>
+
+                {/* Comments List */}
+                {post.comments.length > 0 && (
+                  <div className="space-y-3 pt-3 border-t border-sage-100 dark:border-summitDark-border">
+                    {post.comments.map((comment) => (
+                      <div
+                        key={comment.id}
+                        className="p-3.5 rounded-2xl bg-cream/40 dark:bg-summitDark-light text-xs space-y-1"
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="font-bold text-forest dark:text-cream">{comment.userName}</span>
+                          <span className="text-[10px] text-summitDark/40 dark:text-cream/40">{comment.createdAt}</span>
+                        </div>
+                        <p className="text-summitDark/80 dark:text-cream/80 leading-relaxed">
+                          {comment.content}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* Add Comment Input */}
+                <div className="flex items-center gap-2 pt-2">
+                  <input
+                    type="text"
+                    placeholder="Tanyakan detail jalur atau berikan tanggapan..."
+                    value={commentInputs[post.id] || ''}
+                    onChange={(e) => setCommentInputs({ ...commentInputs, [post.id]: e.target.value })}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') handleSendComment(post.id);
+                    }}
+                    className="flex-1 px-4 py-2 rounded-xl bg-cream/30 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border text-xs text-forest dark:text-cream placeholder-summitDark/40 dark:placeholder-cream/40 focus:outline-none focus:ring-1 focus:ring-sage"
+                  />
+                  <button
+                    onClick={() => handleSendComment(post.id)}
+                    className="px-4 py-2 rounded-xl bg-forest dark:bg-sage text-cream dark:text-summitDark font-bold text-xs uppercase"
+                  >
+                    Kirim
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+
+      </section>
+
+      {/* Modal Tulis Cerita di Gunung Ini */}
+      {showStoryModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
+          <div className="w-full max-w-xl bg-white dark:bg-summitDark-card rounded-3xl border border-sage-200 dark:border-summitDark-border p-6 sm:p-8 space-y-5 shadow-2xl my-8 max-h-[90vh] overflow-y-auto">
+            
+            <div className="flex items-center justify-between pb-3 border-b border-sage-200/60 dark:border-summitDark-border">
+              <div>
+                <h3 className="font-display text-xl sm:text-2xl font-black uppercase text-forest dark:text-cream">
+                  Cerita Pengalaman di {mountain.name}
+                </h3>
+                <p className="text-xs text-summitDark/60 dark:text-cream/60">
+                  Bagikan kisah, waktu tempuh, kondisi mata air, dan foto pendakianmu.
+                </p>
+              </div>
+              <button
+                onClick={() => setShowStoryModal(false)}
+                className="p-2 rounded-xl text-summitDark/60 dark:text-cream/60 hover:bg-cream dark:hover:bg-summitDark-light"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleCreateStory} className="space-y-4 text-xs">
+              
+              {/* Jalur & Waktu */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block font-bold text-summitDark dark:text-cream mb-1">
+                    Jalur yang Ditempuh
+                  </label>
+                  <select
+                    value={storyRoute}
+                    onChange={(e) => setStoryRoute(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-cream/40 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border text-forest dark:text-cream font-bold"
+                  >
+                    {mountain.routes.map((r, i) => (
+                      <option key={i} value={r.name}>{r.name} ({r.basecamp})</option>
+                    ))}
+                    <option value="Jalur Lainnya / Ekspedisi Khusus">Jalur Lainnya</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block font-bold text-summitDark dark:text-cream mb-1">
+                    Waktu / Bulan Pendakian
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Misal: September 2026"
+                    value={storyHikeDate}
+                    onChange={(e) => setStoryHikeDate(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-cream/40 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border text-forest dark:text-cream"
+                  />
+                </div>
+              </div>
+
+              {/* Durasi & Medan */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block font-bold text-summitDark dark:text-cream mb-1">
+                    Durasi Ekspedisi
+                  </label>
+                  <select
+                    value={storyDuration}
+                    onChange={(e) => setStoryDuration(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-cream/40 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border text-forest dark:text-cream font-bold"
+                  >
+                    <option value="1 Hari (Tektok)">1 Hari (Tektok)</option>
+                    <option value="2 Hari 1 Malam">2 Hari 1 Malam</option>
+                    <option value="3 Hari 2 Malam">3 Hari 2 Malam</option>
+                    <option value="4 Hari 3 Malam">4 Hari 3 Malam</option>
+                    <option value="5+ Hari">5+ Hari</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block font-bold text-summitDark dark:text-cream mb-1">
+                    Tingkat Kesulitan Medan
+                  </label>
+                  <select
+                    value={storyDifficulty}
+                    onChange={(e) => setStoryDifficulty(e.target.value as any)}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-cream/40 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border text-forest dark:text-cream font-bold"
+                  >
+                    <option value="Mudah">Mudah</option>
+                    <option value="Sedang">Sedang</option>
+                    <option value="Menantang">Menantang</option>
+                    <option value="Ekstrem">Ekstrem</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Summit Status & Rating */}
+              <div className="p-3.5 rounded-2xl bg-cream/50 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <label className="flex items-center gap-2 cursor-pointer font-bold text-forest dark:text-cream">
+                  <input
+                    type="checkbox"
+                    checked={storyIsSummit}
+                    onChange={(e) => setStoryIsSummit(e.target.checked)}
+                    className="w-4 h-4 text-forest rounded focus:ring-sage"
+                  />
+                  <span>🚩 Berhasil Sampai Puncak</span>
+                </label>
+
+                <div className="flex items-center gap-2">
+                  <span className="font-bold text-summitDark/70 dark:text-cream/70">Rating:</span>
+                  <div className="flex items-center gap-1">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <button
+                        type="button"
+                        key={star}
+                        onClick={() => setStoryRating(star)}
+                        className="p-0.5 hover:scale-125 transition-transform"
+                      >
+                        <Star className={`w-4 h-4 ${star <= storyRating ? 'fill-amber-500 text-amber-500' : 'text-summitDark/30'}`} />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Judul Cerita */}
+              <div>
+                <label className="block font-bold text-summitDark dark:text-cream mb-1">
+                  Judul Cerita <span className="text-rose-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder={`Contoh: Pengalaman Summit Attack ${mountain.name}`}
+                  value={storyTitle}
+                  onChange={(e) => setStoryTitle(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-cream/40 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border text-forest dark:text-cream font-bold"
+                />
+              </div>
+
+              {/* Isi Cerita */}
+              <div>
+                <label className="block font-bold text-summitDark dark:text-cream mb-1">
+                  Cerita Pengalaman Lengkap <span className="text-rose-500">*</span>
+                </label>
+                <textarea
+                  rows={4}
+                  required
+                  placeholder={`Ceritakan kisahmu di ${mountain.name}, rintangan trek, suasana tenda, atau pemandangan yang tak terlupakan...`}
+                  value={storyContent}
+                  onChange={(e) => setStoryContent(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-cream/40 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border text-forest dark:text-cream leading-relaxed"
+                />
+              </div>
+
+              {/* Tips & Air */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block font-bold text-amber-700 dark:text-amber-400 mb-1 flex items-center gap-1">
+                    <Lightbulb className="w-3.5 h-3.5" />
+                    <span>Tips Jalur</span>
+                  </label>
+                  <textarea
+                    rows={2}
+                    placeholder="Saran penting untuk pendaki berikutnya..."
+                    value={storyTips}
+                    onChange={(e) => setStoryTips(e.target.value)}
+                    className="w-full px-3.5 py-2 rounded-xl bg-cream/40 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border text-forest dark:text-cream"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-bold text-sky-700 dark:text-sky-400 mb-1 flex items-center gap-1">
+                    <Droplets className="w-3.5 h-3.5" />
+                    <span>Kondisi Sumber Air</span>
+                  </label>
+                  <textarea
+                    rows={2}
+                    placeholder="Ketersediaan air di pos..."
+                    value={storyWater}
+                    onChange={(e) => setStoryWater(e.target.value)}
+                    className="w-full px-3.5 py-2 rounded-xl bg-cream/40 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border text-forest dark:text-cream"
+                  />
+                </div>
+              </div>
+
+              {/* Foto */}
+              <div>
+                <label className="block font-bold text-summitDark dark:text-cream mb-1 flex items-center gap-1">
+                  <ImageIcon className="w-3.5 h-3.5 text-sage" />
+                  <span>Foto Dokumentasi (URL)</span>
+                </label>
+                <input
+                  type="url"
+                  placeholder="https://... (URL foto pemandangan / summit)"
+                  value={storyImage}
+                  onChange={(e) => setStoryImage(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-cream/40 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border text-forest dark:text-cream"
+                />
+              </div>
+
+              {/* Action Buttons */}
+              <div className="pt-3 flex items-center justify-end gap-3 border-t border-sage-200/60 dark:border-summitDark-border">
+                <button
+                  type="button"
+                  onClick={() => setShowStoryModal(false)}
+                  className="px-4 py-2.5 rounded-xl border border-sage-200 dark:border-summitDark-border text-summitDark dark:text-cream font-bold"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  className="px-6 py-2.5 rounded-xl bg-forest dark:bg-sage text-cream dark:text-summitDark font-bold uppercase tracking-wider shadow-md hover:bg-forest-600 transition-colors"
+                >
+                  Publikasikan Cerita
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* Modal Klaim Stempel Paspor */}
       {showPassportModal && (
