@@ -984,44 +984,44 @@ export const INDONESIA_MOUNTAINS: Mountain[] = [
 
   {
     id: 'luhur',
-    name: 'Gunung Luhur (Citorek)',
-    slug: 'gunung-luhur-citorek',
-    heightMdpl: 901,
+    name: 'Gunung Luhur (Sukamakmur)',
+    slug: 'gunung-luhur-sukamakmur',
+    heightMdpl: 1090,
     region: 'Jawa Barat & Banten',
-    province: 'Banten',
+    province: 'Jawa Barat',
     island: 'Jawa',
     isSevenSummits: false,
     isActiveVolcano: false,
     trailStatus: 'Open',
-    statusReason: 'Destinasi wisata Negeri di Atas Awan dan camping ground buka setiap hari',
+    statusReason: 'Jalur camp & wisata panorama Puncak 2 Sukamakmur dibuka setiap hari',
     difficulty: 'Beginner',
-    simaksiFee: 15000,
-    simaksiBookingUrl: 'https://pariwisata.lebakkab.go.id/gunung-luhur',
-    basecampPhone: '0817-6655-3322',
-    basecampFacilities: ['Gardu Pandang Lautan Awan', 'Warung Makan 24 Jam', 'Homestay Desa Adat Kasepuhan', 'Area Sewa Tenda Camping', 'Mushola & Toilet'],
-    estimatedDays: '1 Hari (Tektok / Sunset-Sunrise Camp)',
+    simaksiFee: 25000,
+    simaksiBookingUrl: 'https://disbudpar.bogorkab.go.id/gunung-luhur-sukamakmur',
+    basecampPhone: '0857-7722-9900',
+    basecampFacilities: ['Area Camping Ground Sukawangi', 'Warung Kopi & Logistik 24 Jam', 'Penyewaan Tenda & Matras', 'Mushola & Toilet Bersih', 'Parkir Motor & Mobil Puncak 2'],
+    estimatedDays: '1 - 2 Hari (Camp Sunrise Puncak 2)',
     thumbnail: '/mountains/25_gunung_luhur.jpg',
     coverImage: '/mountains/25_gunung_luhur.jpg',
-    description: 'Dikenal luas sebagai Negeri di Atas Awan Banten. Menyajikan panorama gumpalan awan putih sejauh mata memandang pada pukul 05.00 - 08.00 pagi dengan akses ramah keluarga.',
-    coordinates: { lat: -6.6917, lng: 106.3750 },
+    description: 'Puncak panorama alam yang berada di kawasan Jalur Puncak Dua, Sukamakmur, Kabupaten Bogor, Jawa Barat. Menjadi destinasi favorit pendaki dan camper karena suguhan pemandangan perbukitan hijau, sunrise menakjubkan, dan hamparan kabut pagi khas Bogor.',
+    coordinates: { lat: -6.6186, lng: 106.9942 },
     routes: [
       {
-        name: 'Jalur Wisata Citorek Kidul',
-        basecamp: 'Desa Citorek Kidul, Cibeber, Lebak, Banten',
-        durationHours: 1.5,
-        distanceKm: 2.0,
-        description: 'Jalur landai beraspal dan undakan kayu yang sangat nyaman diakses kendaraan hingga area camp puncak.',
-        waterSources: ['Kran Air Mushola Puncak', 'Warung Warga'],
+        name: 'Jalur Sukawangi - Puncak Dua',
+        basecamp: 'Desa Sukawangi, Sukamakmur, Bogor, Jawa Barat',
+        durationHours: 2,
+        distanceKm: 3.5,
+        description: 'Trek berundak melintasi perkebunan kopi dan lereng perbukitan hijau Sukamakmur dengan pemandangan terbuka lembah Jonggol dan Gunung Batu.',
+        waterSources: ['Mata Air Warung Sukawangi', 'Kran Air Camping Ground'],
         difficulty: 'Beginner',
         checkpoints: [
-          { name: 'Pintu Masuk Citorek', elevation: 700, distanceKm: 0, terrain: 'Jalan Aspal Perbukitan', durationMin: 0 },
-          { name: 'Gardu Pandang Awan', elevation: 850, distanceKm: 1.2, terrain: 'Dek Kayu & Spot Swafoto', durationMin: 30 },
-          { name: 'Puncak Camping Ground Luhur', elevation: 901, distanceKm: 2.0, terrain: 'Plataran Rumput Puncak Panorama', durationMin: 20 }
+          { name: 'Basecamp Sukawangi Puncak 2', elevation: 750, distanceKm: 0, terrain: 'Jalan Beton & Perkebunan Warga', durationMin: 0 },
+          { name: 'Pos 1 (Kebun Kopi Catang Malang)', elevation: 900, distanceKm: 1.5, terrain: 'Jalan Tanah Merah & Rumput', durationMin: 35 },
+          { name: 'Plataran Camp & Puncak Luhur', elevation: 1090, distanceKm: 3.5, terrain: 'Bukit Terbuka Berumput & Dek Sunrise', durationMin: 45 }
         ]
       }
     ],
-    bestSeason: 'Sepanjang tahun (terbaik kemarau 05.00 - 08.00 pagi)',
-    rules: ['Jaga kebersihan area camping ground', 'Dilarang merusak tanaman dan fasilitas dek pandang']
+    bestSeason: 'Sepanjang tahun (terbaik musim kemarau saat sunrise 05.30 WIB)',
+    rules: ['Wajib menjaga kebersihan dan membuang sampah pada tempatnya', 'Dilarang membuat api unggun di sembarang titik rumput']
   },
 
   {
