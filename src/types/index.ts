@@ -10,6 +10,16 @@ export type Region =
 
 export type DifficultyLevel = 'Beginner' | 'Moderate' | 'Challenging' | 'Expert' | 'Extreme';
 
+export type TrailStatus = 'Open' | 'Closed' | 'Warning';
+
+export interface PosCheckpoint {
+  name: string;
+  elevation: number;
+  distanceKm: number;
+  terrain: string;
+  durationMin: number;
+}
+
 export interface RouteDetail {
   name: string;
   basecamp: string;
@@ -17,6 +27,8 @@ export interface RouteDetail {
   description: string;
   waterSources: string[];
   difficulty: DifficultyLevel;
+  distanceKm?: number;
+  checkpoints?: PosCheckpoint[];
 }
 
 export interface Mountain {
@@ -29,8 +41,13 @@ export interface Mountain {
   island: string;
   isSevenSummits?: boolean;
   isActiveVolcano?: boolean;
+  trailStatus: TrailStatus;
+  statusReason?: string;
   difficulty: DifficultyLevel;
   simaksiFee: number;
+  simaksiBookingUrl?: string;
+  basecampPhone?: string;
+  basecampFacilities?: string[];
   estimatedDays: string;
   thumbnail: string;
   coverImage: string;

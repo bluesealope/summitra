@@ -13,7 +13,13 @@ import {
   Share2,
   CheckCircle2,
   Crown,
-  Flame
+  Flame,
+  PhoneCall,
+  ExternalLink,
+  Check,
+  XCircle,
+  AlertTriangle,
+  Building
 } from 'lucide-react';
 import { INDONESIA_MOUNTAINS } from '../../data/mountains';
 import { usePlanner } from '../../context/PlannerContext';
@@ -36,6 +42,7 @@ export const MountainDetail: React.FC<MountainDetailProps> = ({
   const [stampSuccess, setStampSuccess] = useState(false);
 
   const mountain = INDONESIA_MOUNTAINS.find(m => m.id === mountainId) || INDONESIA_MOUNTAINS[0];
+  const primaryRoute = mountain.routes[0];
 
   const handleAddToPassport = (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,7 +50,7 @@ export const MountainDetail: React.FC<MountainDetailProps> = ({
       mountainId: mountain.id,
       mountainName: mountain.name,
       heightMdpl: mountain.heightMdpl,
-      hikeDate: hikeDate || '2026-11-18',
+      hikeDate: hikeDate || '2026-11-19',
       routeTaken: routeTaken || mountain.routes[0]?.name || 'Jalur Resmi',
       summitTime: '05:30 WIB',
       photoUrl: mountain.thumbnail,
@@ -72,7 +79,7 @@ export const MountainDetail: React.FC<MountainDetailProps> = ({
       </button>
 
       {/* Hero Banner with Cover Photo */}
-      <div className="relative rounded-3xl overflow-hidden min-h-[420px] flex items-end p-6 sm:p-10 border border-sage-200/50 dark:border-summitDark-border shadow-xl">
+      <div className="relative rounded-3xl overflow-hidden min-h-[440px] flex items-end p-6 sm:p-10 border border-sage-200/50 dark:border-summitDark-border shadow-xl">
         <img
           src={mountain.coverImage}
           alt={mountain.name}
@@ -93,6 +100,20 @@ export const MountainDetail: React.FC<MountainDetailProps> = ({
             {mountain.isActiveVolcano && (
               <span className="bg-rose-600 text-white text-xs font-bold px-3 py-1 rounded-md uppercase flex items-center gap-1.5">
                 <Flame className="w-3.5 h-3.5" /> Gunung Api Aktif
+              </span>
+            )}
+            {/* Status Akses Badge */}
+            {mountain.trailStatus === 'Open' ? (
+              <span className="bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-md uppercase flex items-center gap-1.5 shadow-md">
+                <span className="w-2 h-2 rounded-full bg-white animate-pulse" /> Jalur Buka
+              </span>
+            ) : mountain.trailStatus === 'Closed' ? (
+              <span className="bg-rose-600 text-white text-xs font-bold px-3 py-1 rounded-md uppercase flex items-center gap-1.5 shadow-md">
+                <XCircle className="w-4 h-4" /> Akses Ditutup
+              </span>
+            ) : (
+              <span className="bg-amber-500 text-summitDark text-xs font-black px-3 py-1 rounded-md uppercase flex items-center gap-1.5 shadow-md">
+                <AlertTriangle className="w-4 h-4" /> Waspada
               </span>
             )}
           </div>
@@ -129,6 +150,29 @@ export const MountainDetail: React.FC<MountainDetailProps> = ({
         </div>
       </div>
 
+      {/* Status Notice Banner if Closed or Warning */}
+      {mountain.trailStatus !== 'Open' && (
+        <div className={`p-5 rounded-2xl border flex items-start gap-4 ${
+          mountain.trailStatus === 'Closed'
+            ? 'bg-rose-500/10 border-rose-500/30 text-rose-800 dark:text-rose-300'
+            : 'bg-amber-500/10 border-amber-500/30 text-amber-800 dark:text-amber-300'
+        }`}>
+          {mountain.trailStatus === 'Closed' ? (
+            <XCircle className="w-6 h-6 shrink-0 mt-0.5 text-rose-600" />
+          ) : (
+            <AlertTriangle className="w-6 h-6 shrink-0 mt-0.5 text-amber-600" />
+          )}
+          <div>
+            <h4 className="font-display font-bold text-sm uppercase">
+              Informasi Status Operasional Jalur:
+            </h4>
+            <p className="text-xs mt-1 leading-relaxed">
+              {mountain.statusReason || 'Harap periksa kondisi cuaca dan arahan resmi pengelola basecamp sebelum melakukan pendakian.'}
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Main Grid: Details & Side Actions */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         
@@ -161,36 +205,111 @@ export const MountainDetail: React.FC<MountainDetailProps> = ({
             </div>
           </div>
 
-          {/* Jalur Pendakian Resmi */}
+          {/* Direktori Basecamp & Fasilitas Lapangan (Fitur DataGunung) */}
+          <div className="p-8 rounded-3xl bg-white dark:bg-summitDark-card border border-sage-200/60 dark:border-summitDark-border shadow-soft space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h2 className="font-display text-xl font-bold uppercase text-forest dark:text-cream flex items-center gap-2">
+                <Building className="w-5 h-5 text-forest dark:text-sage" />
+                <span>Informasi Basecamp & Fasilitas</span>
+              </h2>
+              {mountain.basecampPhone && (
+                <a
+                  href={`tel:${mountain.basecampPhone}`}
+                  className="px-3.5 py-1.5 rounded-xl bg-forest dark:bg-sage text-cream dark:text-summitDark font-bold text-xs flex items-center gap-2 w-fit shadow-sm"
+                >
+                  <PhoneCall className="w-3.5 h-3.5" />
+                  <span>Call Basecamp: {mountain.basecampPhone}</span>
+                </a>
+              )}
+            </div>
+
+            <div className="space-y-3">
+              <p className="text-xs text-summitDark/70 dark:text-cream/70">
+                Fasilitas yang disediakan oleh pengelola basecamp untuk menunjang kenyamanan para pendaki:
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {(mountain.basecampFacilities || [
+                  'Toilet & Kamar Mandi',
+                  'Warung Makan 24 Jam',
+                  'Mushola Nyaman',
+                  'Tempat Parkir Aman',
+                  'Penyewaan Alat Outdoor',
+                  'Jasa Ojek Basecamp'
+                ]).map((facility, idx) => (
+                  <span
+                    key={idx}
+                    className="px-3 py-1.5 rounded-xl bg-cream/60 dark:bg-summitDark-light text-forest dark:text-cream text-xs font-bold border border-sage-200 dark:border-summitDark-border flex items-center gap-1.5"
+                  >
+                    <Check className="w-3.5 h-3.5 text-sage" />
+                    <span>{facility}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Jalur Pendakian Resmi & Pos-ke-Pos */}
           <div className="p-8 rounded-3xl bg-white dark:bg-summitDark-card border border-sage-200/60 dark:border-summitDark-border shadow-soft space-y-6">
             <h2 className="font-display text-xl font-bold uppercase text-forest dark:text-cream flex items-center justify-between">
-              <span>Jalur Pendakian Resmi</span>
-              <span className="text-xs font-normal text-sage">{mountain.routes.length} Jalur Terverifikasi</span>
+              <span>Jalur Pendakian Resmi & Rute</span>
+              <span className="text-xs font-normal text-sage">{mountain.routes.length} Jalur Terdata</span>
             </h2>
 
-            <div className="space-y-4">
+            <div className="space-y-6">
               {mountain.routes.map((route, idx) => (
                 <div
                   key={idx}
-                  className="p-5 rounded-2xl bg-cream/40 dark:bg-summitDark-light border border-sage-200/60 dark:border-summitDark-border space-y-3"
+                  className="p-6 rounded-2xl bg-cream/40 dark:bg-summitDark-light border border-sage-200/60 dark:border-summitDark-border space-y-4"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                      <h3 className="font-display text-base font-bold text-forest dark:text-cream">
+                      <h3 className="font-display text-lg font-bold text-forest dark:text-cream">
                         {route.name}
                       </h3>
                       <p className="text-xs text-sage-700 dark:text-sage-400 font-medium">
                         Basecamp: {route.basecamp}
                       </p>
                     </div>
-                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-forest/10 dark:bg-sage/20 text-forest dark:text-sage self-start sm:self-auto">
-                      Durasi: ~{route.durationHours} Jam
-                    </span>
+                    <div className="flex items-center gap-2 self-start sm:self-auto">
+                      {route.distanceKm && (
+                        <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-summitDark text-forest dark:text-cream border border-sage-200 dark:border-summitDark-border">
+                          {route.distanceKm} km
+                        </span>
+                      )}
+                      <span className="px-3 py-1 rounded-full text-xs font-bold bg-forest/10 dark:bg-sage/20 text-forest dark:text-sage">
+                        Durasi: ~{route.durationHours} Jam
+                      </span>
+                    </div>
                   </div>
 
                   <p className="text-xs text-summitDark/70 dark:text-cream/70 leading-relaxed">
                     {route.description}
                   </p>
+
+                  {/* Pos-to-Pos Checkpoints (Fitur Khas DataGunung) */}
+                  {route.checkpoints && route.checkpoints.length > 0 && (
+                    <div className="pt-3 border-t border-sage-200/50 dark:border-summitDark-border space-y-2">
+                      <span className="text-[10px] font-bold text-sage uppercase tracking-wider block">
+                        Rincian Pos-ke-Pos:
+                      </span>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                        {route.checkpoints.map((cp, cIdx) => (
+                          <div
+                            key={cIdx}
+                            className="p-2.5 rounded-xl bg-white dark:bg-summitDark-card border border-sage-100 dark:border-summitDark-border flex items-center justify-between"
+                          >
+                            <div>
+                              <p className="font-bold text-forest dark:text-cream">{cp.name}</p>
+                              <p className="text-[10px] text-sage">{cp.terrain}</p>
+                            </div>
+                            <span className="font-mono text-[11px] font-bold text-forest dark:text-sage">
+                              {cp.elevation}m
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
                   <div className="pt-2 border-t border-sage-200/40 dark:border-summitDark-border flex items-center gap-2 text-xs">
                     <Droplet className="w-4 h-4 text-blue-500 shrink-0" />
@@ -242,6 +361,18 @@ export const MountainDetail: React.FC<MountainDetailProps> = ({
               <Plus className="w-4 h-4" />
               <span>Klaim Stempel Paspor</span>
             </button>
+
+            {mountain.simaksiBookingUrl && (
+              <a
+                href={mountain.simaksiBookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-colors"
+              >
+                <ExternalLink className="w-4 h-4" />
+                <span>Booking Simaksi Resmi Online</span>
+              </a>
+            )}
 
             <button
               onClick={() => {

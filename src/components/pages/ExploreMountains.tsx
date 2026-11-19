@@ -7,10 +7,13 @@ import {
   Flame, 
   Crown, 
   ArrowRight,
-  SlidersHorizontal
+  SlidersHorizontal,
+  CheckCircle2,
+  XCircle,
+  AlertTriangle
 } from 'lucide-react';
 import { INDONESIA_MOUNTAINS, REGIONS_LIST } from '../../data/mountains';
-import { DifficultyLevel } from '../../types';
+import { DifficultyLevel, TrailStatus } from '../../types';
 
 interface ExploreMountainsProps {
   setActivePage: (page: string) => void;
@@ -21,6 +24,7 @@ export const ExploreMountains: React.FC<ExploreMountainsProps> = ({ setActivePag
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedRegion, setSelectedRegion] = useState('Semua Wilayah');
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('Semua');
+  const [selectedStatus, setSelectedStatus] = useState<string>('Semua');
   const [onlySevenSummits, setOnlySevenSummits] = useState(false);
   const [sortBy, setSortBy] = useState<'highest' | 'lowest' | 'name'>('highest');
 
@@ -34,15 +38,16 @@ export const ExploreMountains: React.FC<ExploreMountainsProps> = ({ setActivePag
 
       const matchRegion = selectedRegion === 'Semua Wilayah' || m.region === selectedRegion;
       const matchDifficulty = selectedDifficulty === 'Semua' || m.difficulty === selectedDifficulty;
+      const matchStatus = selectedStatus === 'Semua' || m.trailStatus === selectedStatus;
       const matchSevenSummits = !onlySevenSummits || m.isSevenSummits;
 
-      return matchSearch && matchRegion && matchDifficulty && matchSevenSummits;
+      return matchSearch && matchRegion && matchDifficulty && matchStatus && matchSevenSummits;
     }).sort((a, b) => {
       if (sortBy === 'highest') return b.heightMdpl - a.heightMdpl;
       if (sortBy === 'lowest') return a.heightMdpl - b.heightMdpl;
       return a.name.localeCompare(b.name);
     });
-  }, [searchQuery, selectedRegion, selectedDifficulty, onlySevenSummits, sortBy]);
+  }, [searchQuery, selectedRegion, selectedDifficulty, selectedStatus, onlySevenSummits, sortBy]);
 
   const handleSelectMountain = (id: string) => {
     setSelectedMountainId(id);
@@ -56,13 +61,13 @@ export const ExploreMountains: React.FC<ExploreMountainsProps> = ({ setActivePag
       {/* Header Banner */}
       <div className="space-y-3">
         <span className="text-xs font-black tracking-widest text-sage uppercase">
-          Database Gunung Se-Indonesia
+          Direktori & Status Jalur Se-Indonesia
         </span>
         <h1 className="font-display text-3xl sm:text-5xl font-black text-forest dark:text-cream uppercase">
           Eksplorasi Puncak Nusantara
         </h1>
         <p className="text-sm text-summitDark/70 dark:text-cream/70 max-w-2xl leading-relaxed">
-          Temukan informasi lengkap gunung-gunung di seluruh penjuru Indonesia: elevasi MDPL, rute jalur pendakian resmi, sumber air, tiket Simaksi, dan karakter medan.
+          Pangkalan data pendakian gunung di Indonesia: cek status buka/tutup jalur pendakian, elevasi MDPL, kontak basecamp resmi, dan kuota Simaksi online.
         </p>
       </div>
 
@@ -74,7 +79,7 @@ export const ExploreMountains: React.FC<ExploreMountainsProps> = ({ setActivePag
           <Search className="w-5 h-5 text-sage absolute left-4 top-1/2 -translate-y-1/2" />
           <input
             type="text"
-            placeholder="Cari nama gunung, provinsi, atau pulau (contoh: Rinjani, Semeru, Kerinci, Jawa Timur)..."
+            placeholder="Cari nama gunung, provinsi, atau pulau (contoh: Rinjani, Semeru, Kerinci, Jawa Tengah, Bali)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-cream/40 dark:bg-summitDark-light/50 border border-sage-200 dark:border-summitDark-border text-forest dark:text-cream placeholder-summitDark/40 dark:placeholder-cream/40 text-sm focus:outline-none focus:ring-2 focus:ring-sage"
@@ -102,6 +107,21 @@ export const ExploreMountains: React.FC<ExploreMountainsProps> = ({ setActivePag
         <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-sage-100 dark:border-summitDark-border text-xs">
           <div className="flex flex-wrap items-center gap-4">
             
+            {/* Trail Status Filter (Fitur Khas DataGunung) */}
+            <div className="flex items-center gap-2">
+              <span className="font-semibold text-summitDark/60 dark:text-cream/60">Status Akses:</span>
+              <select
+                value={selectedStatus}
+                onChange={(e) => setSelectedStatus(e.target.value)}
+                className="px-3 py-1.5 rounded-lg bg-cream/50 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border text-forest dark:text-cream font-bold text-xs"
+              >
+                <option value="Semua">Semua Status</option>
+                <option value="Open">🟢 Buka Normal</option>
+                <option value="Closed">🔴 Ditutup Sementara</option>
+                <option value="Warning">🟡 Waspada / Izin Khusus</option>
+              </select>
+            </div>
+
             {/* Difficulty Dropdown */}
             <div className="flex items-center gap-2">
               <span className="font-semibold text-summitDark/60 dark:text-cream/60">Tingkat Kesulitan:</span>
@@ -162,9 +182,9 @@ export const ExploreMountains: React.FC<ExploreMountainsProps> = ({ setActivePag
           <div
             key={mountain.id}
             onClick={() => handleSelectMountain(mountain.id)}
-            className="group cursor-pointer rounded-2xl overflow-hidden border border-sage-200/60 dark:border-summitDark-border bg-white dark:bg-summitDark-card shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+            className="group cursor-pointer rounded-3xl overflow-hidden border border-sage-200/60 dark:border-summitDark-border bg-white dark:bg-summitDark-card shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
           >
-            <div className="relative h-56 overflow-hidden">
+            <div className="relative h-60 overflow-hidden">
               <img
                 src={mountain.thumbnail}
                 alt={mountain.name}
@@ -178,7 +198,7 @@ export const ExploreMountains: React.FC<ExploreMountainsProps> = ({ setActivePag
                   {mountain.region.split('&')[0]}
                 </span>
                 {mountain.isSevenSummits && (
-                  <span className="bg-amber-500 text-summitDark text-[10px] font-black px-2 py-0.5 rounded uppercase flex items-center gap-1">
+                  <span className="bg-amber-500 text-summitDark text-[10px] font-black px-2 py-0.5 rounded uppercase flex items-center gap-1 shadow-sm">
                     <Crown className="w-3 h-3" /> 7 Summits
                   </span>
                 )}
@@ -189,13 +209,30 @@ export const ExploreMountains: React.FC<ExploreMountainsProps> = ({ setActivePag
                 )}
               </div>
 
+              {/* Status Akses Badge (Fitur Datagunung) */}
+              <div className="absolute top-3 right-3">
+                {mountain.trailStatus === 'Open' ? (
+                  <span className="bg-emerald-600/90 text-white text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider flex items-center gap-1 shadow-md">
+                    <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" /> Buka
+                  </span>
+                ) : mountain.trailStatus === 'Closed' ? (
+                  <span className="bg-rose-600/90 text-white text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider flex items-center gap-1 shadow-md">
+                    <XCircle className="w-3 h-3" /> Ditutup
+                  </span>
+                ) : (
+                  <span className="bg-amber-500/90 text-summitDark text-[10px] font-black px-2.5 py-1 rounded-md uppercase tracking-wider flex items-center gap-1 shadow-md">
+                    <AlertTriangle className="w-3 h-3" /> Waspada
+                  </span>
+                )}
+              </div>
+
               <div className="absolute bottom-3 left-3 right-3">
                 <h3 className="font-display text-xl font-bold text-white group-hover:text-sage-300 transition-colors">
                   {mountain.name}
                 </h3>
                 <p className="text-xs text-sage-200 font-semibold flex items-center gap-1 mt-0.5">
                   <MapPin className="w-3.5 h-3.5 text-sage" />
-                  {mountain.province}
+                  {mountain.province} ({mountain.island})
                 </p>
               </div>
             </div>
@@ -221,6 +258,12 @@ export const ExploreMountains: React.FC<ExploreMountainsProps> = ({ setActivePag
                 </div>
               </div>
 
+              {mountain.statusReason && mountain.trailStatus !== 'Open' && (
+                <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-[11px] text-rose-700 dark:text-rose-300">
+                  <span className="font-bold">Info:</span> {mountain.statusReason}
+                </div>
+              )}
+
               <p className="text-xs text-summitDark/70 dark:text-cream/70 line-clamp-2 leading-relaxed">
                 {mountain.description}
               </p>
@@ -233,9 +276,9 @@ export const ExploreMountains: React.FC<ExploreMountainsProps> = ({ setActivePag
                   </span>
                 </div>
                 <button
-                  className="px-3.5 py-1.5 rounded-xl bg-forest dark:bg-sage text-cream dark:text-summitDark font-bold text-xs flex items-center gap-1 group-hover:bg-forest-600 transition-colors"
+                  className="px-3.5 py-1.5 rounded-xl bg-forest dark:bg-sage text-cream dark:text-summitDark font-bold text-xs flex items-center gap-1 group-hover:bg-forest-600 transition-colors shadow-sm"
                 >
-                  <span>Detail</span>
+                  <span>Detail Jalur</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
