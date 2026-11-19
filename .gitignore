@@ -31,3 +31,6 @@ Thumbs.db
 
 # Legacy
 _legacy_backup/
+
+__pycache__/
+*.pyc
