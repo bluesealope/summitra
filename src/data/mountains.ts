@@ -213,15 +213,84 @@ export const INDONESIA_MOUNTAINS: Mountain[] = [
     coordinates: { lat: -3.3833, lng: 120.0167 },
     routes: [
       {
-        name: 'Jalur Karangan',
-        basecamp: 'Desa Karangan, Enrekang',
-        durationHours: 20,
-        distanceKm: 14.5,
-        description: 'Start dari desa kopi Karangan, melewati Pos 1 hingga Pos 7 (Kolong Bapa) di ketinggian 3.100 mdpl.',
-        waterSources: ['Pos 2', 'Pos 5', 'Pos 7'],
-        difficulty: 'Expert'
+            name: "Jalur Karangan",
+            basecamp: "Desa Karangan, Baraka, Enrekang, Sulawesi Selatan",
+            durationHours: 10,
+            distanceKm: 12.0,
+            description: "Rute terpopuler menyusuri 7 pos berakar terjal dan hutan lumut purba lebat menuju titik tertinggi Sulawesi.",
+            waterSources: [
+                  "Pos 2 (Goa Sarung Balo)",
+                  "Pos 5 (Solangan)",
+                  "Pos 7 (Kolangan)"
+            ],
+            difficulty: "Challenging",
+            checkpoints: [
+                  {
+                        name: "Basecamp Desa Karangan",
+                        elevation: 1450,
+                        distanceKm: 0,
+                        terrain: "Perkampungan & Kebun Kopi Enrekang",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Buntulemo)",
+                        elevation: 1750,
+                        distanceKm: 2.0,
+                        terrain: "Hutan Tropis Landai",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos 2 (Goa Sarung Balo)",
+                        elevation: 1980,
+                        distanceKm: 3.8,
+                        terrain: "Ceruk Goa Alami & Aliran Air",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos 3 (Pong Buntulamba)",
+                        elevation: 2150,
+                        distanceKm: 5.2,
+                        terrain: "Tanjakan Tanah & Akar Pohon",
+                        durationMin: 50
+                  },
+                  {
+                        name: "Pos 4 (Buntubatu)",
+                        elevation: 2435,
+                        distanceKm: 6.8,
+                        terrain: "Bebatuan Lembap & Hutan Lumut",
+                        durationMin: 70
+                  },
+                  {
+                        name: "Pos 5 (Solangan)",
+                        elevation: 2680,
+                        distanceKm: 8.5,
+                        terrain: "Spot Camp Luas & Sumber Air",
+                        durationMin: 75
+                  },
+                  {
+                        name: "Pos 6 (Nasidatu)",
+                        elevation: 2950,
+                        distanceKm: 9.8,
+                        terrain: "Hutan Lumut Rimba Rapat",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos 7 (Kolangan)",
+                        elevation: 3120,
+                        distanceKm: 10.8,
+                        terrain: "Camp Terakhir Sebelum Summit",
+                        durationMin: 45
+                  },
+                  {
+                        name: "Puncak Rante Mario",
+                        elevation: 3478,
+                        distanceKm: 12.0,
+                        terrain: "Plataran Tugu Triangulasi Atap Sulawesi",
+                        durationMin: 60
+                  }
+            ]
       }
-    ],
+],
     bestSeason: 'Mei - Oktober',
     rules: ['Wajib lapor di pos registrasi Karangan', 'Gunakan pakaian anti-dingin tebal (suhu malam mencapai 2°C)']
   },
@@ -249,24 +318,146 @@ export const INDONESIA_MOUNTAINS: Mountain[] = [
     coordinates: { lat: -7.2425, lng: 109.2081 },
     routes: [
       {
-        name: 'Jalur Bambangan',
-        basecamp: 'Kutabawa, Karangreja, Purbalingga',
-        durationHours: 10,
-        distanceKm: 9.8,
-        description: 'Jalur tertua dan paling populer dengan 9 pos pendakian sebelum mencapai batas kawah Segoro Wedi.',
-        waterSources: ['Pos 5 (Mata Air Samarantu)'],
-        difficulty: 'Expert'
+            name: "Jalur Bambangan",
+            basecamp: "Desa Kutabawa, Karangreja, Purbalingga",
+            durationHours: 10,
+            distanceKm: 11.5,
+            description: "Jalur pendakian resmi tertua dan paling ramai dengan 9 pos lengkap dan tanjakan kerikil pasir di Pelawangan.",
+            waterSources: [
+                  "Pos 5 (Samyang Rangkah)",
+                  "Pos 7 (Musiman)"
+            ],
+            difficulty: "Challenging",
+            checkpoints: [
+                  {
+                        name: "Basecamp Bambangan",
+                        elevation: 1500,
+                        distanceKm: 0,
+                        terrain: "Jalan Aspal & Pintu Masuk",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Pondok Gombong)",
+                        elevation: 1937,
+                        distanceKm: 2.0,
+                        terrain: "Perkebunan Warga & Hutan Pinus",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos 2 (Pondok Walang)",
+                        elevation: 2256,
+                        distanceKm: 4.0,
+                        terrain: "Hutan Tropis Teduh",
+                        durationMin: 75
+                  },
+                  {
+                        name: "Pos 3 (Pondok Cemara)",
+                        elevation: 2510,
+                        distanceKm: 5.8,
+                        terrain: "Tanjakan Tanah Berakar",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos 4 (Samarantu)",
+                        elevation: 2688,
+                        distanceKm: 7.0,
+                        terrain: "Hutan Lebat Berhawa Dingin",
+                        durationMin: 45
+                  },
+                  {
+                        name: "Pos 5 (Samyang Rangkah)",
+                        elevation: 2795,
+                        distanceKm: 8.0,
+                        terrain: "Shelter Utama & Sumber Air Mata Air",
+                        durationMin: 40
+                  },
+                  {
+                        name: "Pos 7 (Samyang Kendit)",
+                        elevation: 3042,
+                        distanceKm: 9.5,
+                        terrain: "Batas Vegetasi Hutan Kerdil",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos 9 (Pelawangan)",
+                        elevation: 3200,
+                        distanceKm: 10.5,
+                        terrain: "Batas Akhir Tenda Batuan Terbuka",
+                        durationMin: 45
+                  },
+                  {
+                        name: "Puncak Surono",
+                        elevation: 3432,
+                        distanceKm: 11.5,
+                        terrain: "Lereng Pasir Batuan Vulkanik & Kawah Segara Wedi",
+                        durationMin: 90
+                  }
+            ]
       },
       {
-        name: 'Jalur Permadi Guci',
-        basecamp: 'Guci, Tegal',
-        durationHours: 11,
-        distanceKm: 11,
-        description: 'Jalur rimbun dengan pemandangan lembah hijau dan air terjun pemandian air panas Guci di kaki gunung.',
-        waterSources: ['Pos 4 Permadi'],
-        difficulty: 'Expert'
+            name: "Jalur Guci Permadi",
+            basecamp: "Kawasan Wisata Guci, Bumijawa, Tegal",
+            durationHours: 11,
+            distanceKm: 13.0,
+            description: "Rute sejuk melintasi hutan pinus dan mata air alami lereng barat dengan pemandangan pemandian air panas Guci.",
+            waterSources: [
+                  "Pos 2 (Amreta)",
+                  "Pos 4 (Curug Permadi)"
+            ],
+            difficulty: "Challenging",
+            checkpoints: [
+                  {
+                        name: "Basecamp Guci Permadi",
+                        elevation: 1300,
+                        distanceKm: 0,
+                        terrain: "Kawasan Wisata & Hutan Pinus",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Hutan Pinus Asri)",
+                        elevation: 1600,
+                        distanceKm: 2.5,
+                        terrain: "Jalur Tanah Landai Rindang",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos 2 (Amreta)",
+                        elevation: 1950,
+                        distanceKm: 5.0,
+                        terrain: "Mata Air Jernih & Camp Area",
+                        durationMin: 90
+                  },
+                  {
+                        name: "Pos 3 (Watu Gede)",
+                        elevation: 2350,
+                        distanceKm: 7.5,
+                        terrain: "Bebatuan Besar & Tanjakan Curam",
+                        durationMin: 90
+                  },
+                  {
+                        name: "Pos 4 (Samarantu Barat)",
+                        elevation: 2700,
+                        distanceKm: 9.5,
+                        terrain: "Camp Area Terlindung Angin",
+                        durationMin: 80
+                  },
+                  {
+                        name: "Pelawangan Barat",
+                        elevation: 3150,
+                        distanceKm: 11.5,
+                        terrain: "Batas Batuan Cadas Kawah",
+                        durationMin: 90
+                  },
+                  {
+                        name: "Puncak Surono",
+                        elevation: 3432,
+                        distanceKm: 13.0,
+                        terrain: "Bibir Kaldera Kawah Slamet",
+                        durationMin: 60
+                  }
+            ]
       }
-    ],
+],
     bestSeason: 'Mei - Oktober',
     rules: ['Gunakan kacamata dan masker debu di batas kawah', 'Wajib patuhi batas aman rekomendasi PVMBG']
   },
@@ -294,24 +485,125 @@ export const INDONESIA_MOUNTAINS: Mountain[] = [
     coordinates: { lat: -7.3842, lng: 110.0700 },
     routes: [
       {
-        name: 'Jalur Garung',
-        basecamp: 'Garung, Kalikajar, Wonosobo',
-        durationHours: 8,
-        distanceKm: 8.5,
-        description: 'Tersedia pilihan jalur lama dan jalur baru melewati tanjakan Pasar Setan dan Pestan.',
-        waterSources: ['Pos 1 (Mata Air Kali Mati)'],
-        difficulty: 'Challenging'
+            name: "Jalur Garung",
+            basecamp: "Desa Garung, Butuh, Kalikajar, Wonosobo",
+            durationHours: 8,
+            distanceKm: 8.5,
+            description: "Jalur legendaris dengan trek bebatuan Pasar Watu dan pemandangan Gunung Sindoro di seberang mata.",
+            waterSources: [
+                  "Pos 1 (Malim)",
+                  "Pos 2 (Gatakan)"
+            ],
+            difficulty: "Challenging",
+            checkpoints: [
+                  {
+                        name: "Basecamp Garung",
+                        elevation: 1450,
+                        distanceKm: 0,
+                        terrain: "Jalan Makadam & Gerbang Basecamp",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Malim)",
+                        elevation: 1800,
+                        distanceKm: 2.0,
+                        terrain: "Perkebunan Tembakau & Sayur",
+                        durationMin: 45
+                  },
+                  {
+                        name: "Pos 2 (Gatakan)",
+                        elevation: 2240,
+                        distanceKm: 4.0,
+                        terrain: "Hutan Pinus & Mata Air Terakhir",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos 3 (Pestan)",
+                        elevation: 2435,
+                        distanceKm: 5.5,
+                        terrain: "Punggungan Tanah Terbuka Berangin",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pasar Watu",
+                        elevation: 2700,
+                        distanceKm: 6.8,
+                        terrain: "Hamparan Bebatuan Vulkanik Curam",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Watu Kotak Camp",
+                        elevation: 2750,
+                        distanceKm: 7.2,
+                        terrain: "Batu Persegi Pelindung Angin Tenda",
+                        durationMin: 30
+                  },
+                  {
+                        name: "Puncak Rajawali & Kawah",
+                        elevation: 3371,
+                        distanceKm: 8.5,
+                        terrain: "Tebing Cadas Puncak Tertinggi Sumbing",
+                        durationMin: 90
+                  }
+            ]
       },
       {
-        name: 'Jalur Butuh (Nepal Van Java)',
-        basecamp: 'Dusun Butuh, Kaliangkrik, Magelang',
-        durationHours: 8,
-        distanceKm: 8,
-        description: 'Start dari desa penuh warna Nepal Van Java menyusuri perkebunan sayur hingga batas hutan pinus.',
-        waterSources: ['Pos 2 Butuh'],
-        difficulty: 'Challenging'
+            name: "Jalur Butuh (Nepal Van Java)",
+            basecamp: "Dusun Butuh, Temanggung, Kaliangkrik, Magelang",
+            durationHours: 7,
+            distanceKm: 7.5,
+            description: "Rute eksotis dari desa lereng bertingkat warna-warni Nepal Van Java melintasi ladang sayur dan sabana kerdil.",
+            waterSources: [
+                  "Basecamp Dusun Butuh",
+                  "Pos 1 (Bengkong)"
+            ],
+            difficulty: "Challenging",
+            checkpoints: [
+                  {
+                        name: "Basecamp Nepal Van Java",
+                        elevation: 1700,
+                        distanceKm: 0,
+                        terrain: "Pemukiman Bertingkat & Kebun Sayur",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Bengkong)",
+                        elevation: 1950,
+                        distanceKm: 1.8,
+                        terrain: "Trek Paving & Tanah Kebun",
+                        durationMin: 45
+                  },
+                  {
+                        name: "Pos 2 (Genthong)",
+                        elevation: 2200,
+                        distanceKm: 3.2,
+                        terrain: "Hutan Cemara & Tanjakan Mantap",
+                        durationMin: 50
+                  },
+                  {
+                        name: "Pos 3 (Sedlompong)",
+                        elevation: 2540,
+                        distanceKm: 4.8,
+                        terrain: "Sabana Terbuka & Area Camp",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos 4 (Kiup-Kiup)",
+                        elevation: 2850,
+                        distanceKm: 6.0,
+                        terrain: "Tebing Bebatuan Terjal Menanjak",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Puncak Sejati Sumbing",
+                        elevation: 3371,
+                        distanceKm: 7.5,
+                        terrain: "Puncak Karang Gagah Menghadap Kaldera",
+                        durationMin: 75
+                  }
+            ]
       }
-    ],
+],
     bestSeason: 'Mei - September',
     rules: ['Dilarang memotong jalur switchback demi mencegah longsor']
   },
@@ -338,15 +630,83 @@ export const INDONESIA_MOUNTAINS: Mountain[] = [
     coordinates: { lat: -8.1250, lng: 114.0439 },
     routes: [
       {
-        name: 'Jalur Kalibaru',
-        basecamp: 'Kalibaru, Banyuwangi',
-        durationHours: 15,
-        distanceKm: 14,
-        description: 'Jalur resmi teknis. Dari Camp 9 menuju Puncak Sejati wajib menggunakan alat pemanjatan tebing (harness, carabinier, helm).',
-        waterSources: ['Hanya sampai Pos 1, setelah itu tidak ada sumber air sama sekali'],
-        difficulty: 'Extreme'
+            name: "Jalur Kalibaru",
+            basecamp: "Dusun Wonorejo, Kalibaru Barat, Banyuwangi",
+            durationHours: 12,
+            distanceKm: 14.0,
+            description: "Pendakian teknis paling menantang di Pulau Jawa dengan punggungan Jembatan Shiratal Mustaqim selebar 1 meter.",
+            waterSources: [
+                  "Pos 1 (Pak Sunarya)",
+                  "Pos 7 (Sangat minim / bawa suplai penuh dari basecamp)"
+            ],
+            difficulty: "Extreme",
+            checkpoints: [
+                  {
+                        name: "Basecamp Wonorejo",
+                        elevation: 700,
+                        distanceKm: 0,
+                        terrain: "Perkebunan Kopi & Cokelat",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Pak Sunarya)",
+                        elevation: 980,
+                        distanceKm: 3.0,
+                        terrain: "Pondok Kebun & Titik Ojek Terakhir",
+                        durationMin: 50
+                  },
+                  {
+                        name: "Pos 2 (Lincing)",
+                        elevation: 1450,
+                        distanceKm: 5.5,
+                        terrain: "Hutan Tropis Teduh",
+                        durationMin: 70
+                  },
+                  {
+                        name: "Pos 3 (Pondok Selada)",
+                        elevation: 1750,
+                        distanceKm: 7.5,
+                        terrain: "Tanjakan Tanah Akar",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos 4 (Pondok Motor)",
+                        elevation: 2050,
+                        distanceKm: 9.0,
+                        terrain: "Hutan Cemara Gunung",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos 7 (Camp Utama)",
+                        elevation: 2541,
+                        distanceKm: 11.0,
+                        terrain: "Area Mendirikan Tenda Terakhir",
+                        durationMin: 90
+                  },
+                  {
+                        name: "Puncak Bendera",
+                        elevation: 3159,
+                        distanceKm: 12.5,
+                        terrain: "Batas Batuan Cadas & Pemasangan Harness Tali",
+                        durationMin: 90
+                  },
+                  {
+                        name: "Jembatan Shiratal Mustaqim",
+                        elevation: 3270,
+                        distanceKm: 13.2,
+                        terrain: "Punggungan Pisau Selebar 1 Meter & Jurang 1000m",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Puncak Sejati Raung",
+                        elevation: 3344,
+                        distanceKm: 14.0,
+                        terrain: "Tebing Kaldera Raksasa Berkedalaman 500 Meter",
+                        durationMin: 45
+                  }
+            ]
       }
-    ],
+],
     bestSeason: 'Juli - Oktober',
     rules: ['Wajib didampingi pemandu pemanjatan profesional (Guide Raung)', 'Wajib membawa set peralatan safety climbing']
   },
@@ -374,15 +734,113 @@ export const INDONESIA_MOUNTAINS: Mountain[] = [
     coordinates: { lat: -7.7661, lng: 112.5892 },
     routes: [
       {
-        name: 'Jalur Tretes',
-        basecamp: 'Prigen, Pasuruan',
-        durationHours: 12,
-        distanceKm: 13.5,
-        description: 'Jalur lebar bekas tambang belerang melewati Pos Kopkopan dan Pos Pondokan.',
-        waterSources: ['Pos Kopkopan', 'Pos Pondokan'],
-        difficulty: 'Challenging'
+            name: "Jalur Tretes",
+            basecamp: "Tretes, Prigen, Pasuruan, Jawa Timur",
+            durationHours: 11,
+            distanceKm: 14.5,
+            description: "Rute klasik bebatuan makadam peninggalan penambang belerang menuju Lembah Kijang dan Puncak Ogal Agil.",
+            waterSources: [
+                  "Pos 1 (Pet Bocor)",
+                  "Pos 2 (Kokosan)",
+                  "Pos 3 (Pondokan)",
+                  "Lembah Kijang"
+            ],
+            difficulty: "Challenging",
+            checkpoints: [
+                  {
+                        name: "Basecamp Tretes",
+                        elevation: 850,
+                        distanceKm: 0,
+                        terrain: "Jalan Aspal & Warung",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Pet Bocor)",
+                        elevation: 1100,
+                        distanceKm: 2.0,
+                        terrain: "Mata Air Pipa Aliran Deras",
+                        durationMin: 45
+                  },
+                  {
+                        name: "Pos 2 (Kokosan)",
+                        elevation: 1500,
+                        distanceKm: 5.0,
+                        terrain: "Hutan Pinus & Jalan Makadam",
+                        durationMin: 90
+                  },
+                  {
+                        name: "Pos 3 (Pondokan Belerang)",
+                        elevation: 2450,
+                        distanceKm: 9.5,
+                        terrain: "Gubuk Penambang Belerang & Sumber Air",
+                        durationMin: 150
+                  },
+                  {
+                        name: "Camp Lembah Kijang",
+                        elevation: 2600,
+                        distanceKm: 11.0,
+                        terrain: "Padang Rumput Asri Dikelilingi Cemara",
+                        durationMin: 45
+                  },
+                  {
+                        name: "Pasar Setan",
+                        elevation: 3100,
+                        distanceKm: 13.0,
+                        terrain: "Batuan Karang & Tanjakan Terjal",
+                        durationMin: 90
+                  },
+                  {
+                        name: "Puncak Ogal Agil Arjuno",
+                        elevation: 3339,
+                        distanceKm: 14.5,
+                        terrain: "Tumpukan Batu Andesit Puncak Tertinggi",
+                        durationMin: 60
+                  }
+            ]
+      },
+      {
+            name: "Jalur Sumberbrantas",
+            basecamp: "Desa Sumberbrantas, Bumiaji, Kota Batu",
+            durationHours: 8,
+            distanceKm: 10.0,
+            description: "Rute tercepat menuju Kawah Belerang Gunung Welirang melewati perkebunan sayur Brakseng dan hutan cemara.",
+            waterSources: [
+                  "Basecamp Brakseng",
+                  "Pos 2 (Lembah Kembar)"
+            ],
+            difficulty: "Challenging",
+            checkpoints: [
+                  {
+                        name: "Basecamp Brakseng",
+                        elevation: 1700,
+                        distanceKm: 0,
+                        terrain: "Lahan Pertanian Sayur Dataran Tinggi",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Hutan Pinus)",
+                        elevation: 2100,
+                        distanceKm: 3.0,
+                        terrain: "Jalan Tanah Rindang",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos 2 (Lembah Kembar)",
+                        elevation: 2650,
+                        distanceKm: 6.5,
+                        terrain: "Camp Area Terlindung Lembah",
+                        durationMin: 90
+                  },
+                  {
+                        name: "Puncak Welirang",
+                        elevation: 3156,
+                        distanceKm: 10.0,
+                        terrain: "Kawah Hembusan Belerang Asap Kuning",
+                        durationMin: 90
+                  }
+            ]
       }
-    ],
+],
     bestSeason: 'Mei - Oktober',
     rules: ['Waspada petir di puncak Ogal-agil saat cuaca mendung']
   },
@@ -410,24 +868,118 @@ export const INDONESIA_MOUNTAINS: Mountain[] = [
     coordinates: { lat: -7.4550, lng: 110.4397 },
     routes: [
       {
-        name: 'Jalur Selo',
-        basecamp: 'Genting, Tarubatang, Selo, Boyolali',
-        durationHours: 7,
-        distanceKm: 6.8,
-        description: 'Jalur paling populer dengan hamparan Savana 1 dan Savana 2 yang luas luar biasa.',
-        waterSources: ['Pos 3 (musiman, sebaiknya bawa dari basecamp)'],
-        difficulty: 'Moderate'
+            name: "Jalur Selo",
+            basecamp: "Dusun Genting, Tarubatang, Selo, Boyolali",
+            durationHours: 7,
+            distanceKm: 7.5,
+            description: "Rute primadona dengan pemandangan Sabana 1 dan Sabana 2 terindah di Indonesia berlatar Gunung Merapi.",
+            waterSources: [
+                  "Pos 2 (Pandean - Musiman / Pipa)",
+                  "Bawa suplai penuh dari basecamp Selo"
+            ],
+            difficulty: "Moderate",
+            checkpoints: [
+                  {
+                        name: "Basecamp Selo",
+                        elevation: 1800,
+                        distanceKm: 0,
+                        terrain: "Pintu Gerbang TN Gunung Merbabu",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Dok-dok)",
+                        elevation: 2100,
+                        distanceKm: 2.0,
+                        terrain: "Jalan Tanah Berpaving & Kebun Kol",
+                        durationMin: 45
+                  },
+                  {
+                        name: "Pos 2 (Pandean)",
+                        elevation: 2410,
+                        distanceKm: 3.8,
+                        terrain: "Hutan Pinus Teduh & Shelter Kayu",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos 3 (Batu Tulis)",
+                        elevation: 2590,
+                        distanceKm: 4.8,
+                        terrain: "Tanjakan Tanah Padat & Area Tenda",
+                        durationMin: 45
+                  },
+                  {
+                        name: "Sabana 1",
+                        elevation: 2770,
+                        distanceKm: 5.8,
+                        terrain: "Bukit Karpet Rumput Hijau Memukau",
+                        durationMin: 50
+                  },
+                  {
+                        name: "Sabana 2",
+                        elevation: 2880,
+                        distanceKm: 6.5,
+                        terrain: "Spot Camp Paling Favorit & Romantis",
+                        durationMin: 35
+                  },
+                  {
+                        name: "Puncak Kenteng Songo & Triangulasi",
+                        elevation: 3145,
+                        distanceKm: 7.5,
+                        terrain: "Puncak Batu Lesung Bersejarah 3.145 mdpl",
+                        durationMin: 60
+                  }
+            ]
       },
       {
-        name: 'Jalur Suwanting',
-        basecamp: 'Suwanting, Sawangan, Magelang',
-        durationHours: 8,
-        distanceKm: 7.5,
-        description: 'Jalur dengan tantangan tanjakan fisik mantap dan vegetasi pinus rindang.',
-        waterSources: ['Pos 2 Suwanting'],
-        difficulty: 'Challenging'
+            name: "Jalur Suwanting",
+            basecamp: "Dusun Suwanting, Banyuroto, Sawangan, Magelang",
+            durationHours: 8,
+            distanceKm: 8.0,
+            description: "Trek penuh tantangan fisik dengan tanjakan tegak melintasi sabana Suwanting yang eksotis.",
+            waterSources: [
+                  "Pos 1 (Lembah Kipandu)",
+                  "Pos 2 (Lembah Manding)"
+            ],
+            difficulty: "Challenging",
+            checkpoints: [
+                  {
+                        name: "Basecamp Suwanting",
+                        elevation: 1200,
+                        distanceKm: 0,
+                        terrain: "Jalan Dusun & Perkebunan Sayur",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Lembah Kipandu)",
+                        elevation: 1680,
+                        distanceKm: 2.2,
+                        terrain: "Mata Air & Hutan Bambu",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos 2 (Lembah Manding)",
+                        elevation: 2160,
+                        distanceKm: 4.5,
+                        terrain: "Hutan Pinus Rindang & Sumber Air",
+                        durationMin: 90
+                  },
+                  {
+                        name: "Pos 3 (Sabana Suwanting)",
+                        elevation: 2730,
+                        distanceKm: 6.8,
+                        terrain: "Sabana Berundak Menghadap Gunung Sumbing",
+                        durationMin: 90
+                  },
+                  {
+                        name: "Puncak Triangulasi Merbabu",
+                        elevation: 3142,
+                        distanceKm: 8.0,
+                        terrain: "Puncak Karang Terbuka Berangin",
+                        durationMin: 50
+                  }
+            ]
       }
-    ],
+],
     bestSeason: 'April - Oktober',
     rules: ['Wajib booking via website resmi BTNGMb', 'Wajib membawa logistik air penuh', 'Dilarang membuat api unggun di savana']
   },
@@ -454,24 +1006,140 @@ export const INDONESIA_MOUNTAINS: Mountain[] = [
     coordinates: { lat: -7.6258, lng: 111.1925 },
     routes: [
       {
-        name: 'Jalur Candi Cetho',
-        basecamp: 'Candi Cetho, Karanganyar',
-        durationHours: 9,
-        distanceKm: 9.5,
-        description: 'Jalur mistis dan terindah melintasi Candi Kethek, Hutan Gupokan Menjangan, dan Sabana Bulak Peperangan.',
-        waterSources: ['Pos 3', 'Pos Gupokan Menjangan'],
-        difficulty: 'Challenging'
+            name: "Jalur Candi Cetho",
+            basecamp: "Candi Cetho, Gumeng, Jenawi, Karanganyar",
+            durationHours: 8,
+            distanceKm: 9.5,
+            description: "Rute magis bernuansa sejarah candi Hindu kuno dengan padang sabana Bulak Peperangan dan Gupakan Menjangan.",
+            waterSources: [
+                  "Pos 3 (Cemoro Dowo)",
+                  "Gupakan Menjangan (Musiman)",
+                  "Warung Mbok Yem"
+            ],
+            difficulty: "Moderate",
+            checkpoints: [
+                  {
+                        name: "Candi Cetho Gate",
+                        elevation: 1496,
+                        distanceKm: 0,
+                        terrain: "Kompleks Candi Bersejarah",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Mbah Branti)",
+                        elevation: 1700,
+                        distanceKm: 1.5,
+                        terrain: "Hutan Tropis & Pohon Pinus",
+                        durationMin: 45
+                  },
+                  {
+                        name: "Pos 2 (Braksengkok)",
+                        elevation: 1906,
+                        distanceKm: 3.0,
+                        terrain: "Tanjakan Tanah Padat",
+                        durationMin: 45
+                  },
+                  {
+                        name: "Pos 3 (Cemoro Dowo)",
+                        elevation: 2250,
+                        distanceKm: 4.8,
+                        terrain: "Shelter & Mata Air Aliran Pipa",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos 4 (Penggik)",
+                        elevation: 2550,
+                        distanceKm: 6.2,
+                        terrain: "Punggungan Bukit Curam",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos 5 (Bulak Peperangan)",
+                        elevation: 2850,
+                        distanceKm: 7.5,
+                        terrain: "Hamparan Sabana Luas Legenda Majapahit",
+                        durationMin: 50
+                  },
+                  {
+                        name: "Gupakan Menjangan & Mbok Yem",
+                        elevation: 3150,
+                        distanceKm: 8.8,
+                        terrain: "Telaga Kering & Warung Tertinggi Indonesia",
+                        durationMin: 45
+                  },
+                  {
+                        name: "Puncak Hargo Dumilah",
+                        elevation: 3265,
+                        distanceKm: 9.5,
+                        terrain: "Tugu Puncak Tertinggi Gunung Lawu",
+                        durationMin: 30
+                  }
+            ]
       },
       {
-        name: 'Jalur Cemoro Sewu',
-        basecamp: 'Cemoro Sewu, Magetan',
-        durationHours: 6.5,
-        distanceKm: 6.2,
-        description: 'Jalur bebatuan rapi dengan waktu tempuh paling singkat menuju Sendang Drajat dan Hargo Dumilah.',
-        waterSources: ['Pos 3', 'Sendang Drajat'],
-        difficulty: 'Moderate'
+            name: "Jalur Cemoro Sewu",
+            basecamp: "Desa Ngancar, Plaosan, Magetan, Jawa Timur",
+            durationHours: 7,
+            distanceKm: 8.0,
+            description: "Rute jalur bebatuan tertata rapi dari bawah hingga Sendang Drajat, cocok untuk pendakian malam hari.",
+            waterSources: [
+                  "Pos 2 (Watu Gedeg)",
+                  "Pos 5 (Sendang Drajat)"
+            ],
+            difficulty: "Moderate",
+            checkpoints: [
+                  {
+                        name: "Gerbang Cemoro Sewu",
+                        elevation: 1900,
+                        distanceKm: 0,
+                        terrain: "Pintu Gerbang & Jalan Bebatuan Rapih",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Wes-wesan)",
+                        elevation: 2200,
+                        distanceKm: 2.0,
+                        terrain: "Undakan Batu Teratur & Warung Warga",
+                        durationMin: 45
+                  },
+                  {
+                        name: "Pos 2 (Watu Gedeg)",
+                        elevation: 2580,
+                        distanceKm: 4.0,
+                        terrain: "Dinding Tebing Batu & Shelter",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos 3 (Watu Gede)",
+                        elevation: 2780,
+                        distanceKm: 5.5,
+                        terrain: "Bebatuan Curam & Pohon Cantigi",
+                        durationMin: 50
+                  },
+                  {
+                        name: "Pos 4 (Cokro Suryo)",
+                        elevation: 3025,
+                        distanceKm: 6.8,
+                        terrain: "Gua Kecil & Batas Vegetasi",
+                        durationMin: 45
+                  },
+                  {
+                        name: "Pos 5 (Sendang Drajat)",
+                        elevation: 3150,
+                        distanceKm: 7.5,
+                        terrain: "Mata Air Suci & Warung Tenda",
+                        durationMin: 30
+                  },
+                  {
+                        name: "Puncak Hargo Dumilah",
+                        elevation: 3265,
+                        distanceKm: 8.0,
+                        terrain: "Tugu Triangulasi Lawu 3.265 mdpl",
+                        durationMin: 25
+                  }
+            ]
       }
-    ],
+],
     bestSeason: 'Sepanjang Tahun (hindari badai musim hujan)',
     rules: ['Menjaga sopan santun dan tata krama tutur kata di area sakral']
   },
@@ -499,24 +1167,111 @@ export const INDONESIA_MOUNTAINS: Mountain[] = [
     coordinates: { lat: -7.1867, lng: 109.9219 },
     routes: [
       {
-        name: 'Jalur Patakbanteng',
-        basecamp: 'Patakbanteng, Kejajar, Wonosobo',
-        durationHours: 3.5,
-        distanceKm: 3.8,
-        description: 'Jalur terdekat dan terfavorit dengan tangga batu buatan hingga punggungan bukit Teletubbies.',
-        waterSources: ['Basecamp Patakbanteng'],
-        difficulty: 'Beginner'
+            name: "Jalur Patakbanteng",
+            basecamp: "Desa Patakbanteng, Kejajar, Wonosobo (Dieng)",
+            durationHours: 3.5,
+            distanceKm: 4.0,
+            description: "Rute terfavorit dan tersingkat untuk menikmati Golden Sunrise legendaris berhadapan langsung dengan Sindoro-Sumbing.",
+            waterSources: [
+                  "Basecamp Patakbanteng",
+                  "Pos 2 (Canggal Waliti)"
+            ],
+            difficulty: "Beginner",
+            checkpoints: [
+                  {
+                        name: "Basecamp Patakbanteng",
+                        elevation: 2050,
+                        distanceKm: 0,
+                        terrain: "Perkampungan Dieng & Kebun Kentang",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Siterus)",
+                        elevation: 2150,
+                        distanceKm: 1.0,
+                        terrain: "Undakan Tangga Semen & Ojek Puncak",
+                        durationMin: 25
+                  },
+                  {
+                        name: "Pos 2 (Canggal Waliti)",
+                        elevation: 2280,
+                        distanceKm: 2.0,
+                        terrain: "Hutan Pinus & Shelter Istirahat",
+                        durationMin: 35
+                  },
+                  {
+                        name: "Pos 3 (Cacingan)",
+                        elevation: 2400,
+                        distanceKm: 2.8,
+                        terrain: "Tanjakan Tanah Berakar Curam Bertali",
+                        durationMin: 40
+                  },
+                  {
+                        name: "Plawangan Patakbanteng",
+                        elevation: 2565,
+                        distanceKm: 3.5,
+                        terrain: "Bibir Punggung Puncak & Sunrise Camp",
+                        durationMin: 35
+                  },
+                  {
+                        name: "Puncak Bukit Teletubbies",
+                        elevation: 2590,
+                        distanceKm: 4.0,
+                        terrain: "Hamparan Bukit Sabana Bunga Daisy",
+                        durationMin: 20
+                  }
+            ]
       },
       {
-        name: 'Jalur Dieng Kulon',
-        basecamp: 'Dieng Kulon, Banjarnegara',
-        durationHours: 4,
-        distanceKm: 4.5,
-        description: 'Jalur landai santai menyusuri perbukitan hijau dataran tinggi Dieng.',
-        waterSources: ['Basecamp Dieng'],
-        difficulty: 'Beginner'
+            name: "Jalur Dieng Kulon",
+            basecamp: "Desa Dieng Kulon, Batur, Banjarnegara",
+            durationHours: 4,
+            distanceKm: 5.2,
+            description: "Rute lebih landai dan santai melintasi hutan cemara asri dan perbukitan Dieng Plateau.",
+            waterSources: [
+                  "Basecamp Dieng Kulon",
+                  "Pos 2 (Semar)"
+            ],
+            difficulty: "Beginner",
+            checkpoints: [
+                  {
+                        name: "Basecamp Dieng Kulon",
+                        elevation: 2090,
+                        distanceKm: 0,
+                        terrain: "Dekat Candi Arjuna Dieng",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Gemblengan)",
+                        elevation: 2200,
+                        distanceKm: 1.5,
+                        terrain: "Perkebunan Sayur Sayuran",
+                        durationMin: 30
+                  },
+                  {
+                        name: "Pos 2 (Semar)",
+                        elevation: 2320,
+                        distanceKm: 2.8,
+                        terrain: "Hutan Cemara Gunung Rindang",
+                        durationMin: 40
+                  },
+                  {
+                        name: "Pos 3 (Telaga Wurung)",
+                        elevation: 2450,
+                        distanceKm: 4.0,
+                        terrain: "Cekungan Telaga Rumput Kering",
+                        durationMin: 40
+                  },
+                  {
+                        name: "Puncak Prau",
+                        elevation: 2590,
+                        distanceKm: 5.2,
+                        terrain: "Plataran Puncak Luas Menghadap 5 Gunung",
+                        durationMin: 30
+                  }
+            ]
       }
-    ],
+],
     bestSeason: 'Mei - September',
     rules: ['Patuhi batas area camp', 'Wajib membawa turun sampah hingga ditimbang di basecamp']
   },
@@ -544,15 +1299,62 @@ export const INDONESIA_MOUNTAINS: Mountain[] = [
     coordinates: { lat: -7.3014, lng: 109.9983 },
     routes: [
       {
-        name: 'Jalur Kledung',
-        basecamp: 'Kledung, Temanggung',
-        durationHours: 7,
-        distanceKm: 7.2,
-        description: 'Dapat memanfaatkan jasa ojek lokal hingga Pos 1, dilanjutkan trek batu kerikil menuju Sunrise Camp dan Puncak.',
-        waterSources: ['Hanya di Basecamp'],
-        difficulty: 'Challenging'
+            name: "Jalur Kledung",
+            basecamp: "Desa Kledung, Kledung, Temanggung",
+            durationHours: 7,
+            distanceKm: 7.5,
+            description: "Jalur terpopuler berhadapan langsung dengan Gunung Sumbing melintasi kebun teh dan kawah belerang aktif.",
+            waterSources: [
+                  "Pos 1 (Kebun Teh)",
+                  "Pos 2 (Celli)"
+            ],
+            difficulty: "Challenging",
+            checkpoints: [
+                  {
+                        name: "Basecamp Kledung",
+                        elevation: 1400,
+                        distanceKm: 0,
+                        terrain: "Jalan Aspal Perbatasan Temanggung-Wonosobo",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Batas Kebun Teh)",
+                        elevation: 1680,
+                        distanceKm: 2.0,
+                        terrain: "Hamparan Kebun Teh & Ojek Carter",
+                        durationMin: 40
+                  },
+                  {
+                        name: "Pos 2 (Celli)",
+                        elevation: 2050,
+                        distanceKm: 3.8,
+                        terrain: "Pintu Rimba Hutan Tropis Basah",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos 3 (Sunrise Camp)",
+                        elevation: 2400,
+                        distanceKm: 5.2,
+                        terrain: "Area Tenda Favorit Menghadap Sumbing",
+                        durationMin: 70
+                  },
+                  {
+                        name: "Pos 4 (Watu Tatah)",
+                        elevation: 2730,
+                        distanceKm: 6.3,
+                        terrain: "Tanjakan Bebatuan Curam Terbuka",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Puncak Kawah Sindoro",
+                        elevation: 3153,
+                        distanceKm: 7.5,
+                        terrain: "Kawah Mas & Danau Vulkanik Belerang",
+                        durationMin: 60
+                  }
+            ]
       }
-    ],
+],
     bestSeason: 'April - Oktober',
     rules: ['Waspada arah hembusan angin kawah belerang', 'Gunakan masker debu saat melintasi jalur bebatuan']
   },
@@ -579,15 +1381,93 @@ export const INDONESIA_MOUNTAINS: Mountain[] = [
     coordinates: { lat: -7.9656, lng: 113.5683 },
     routes: [
       {
-        name: 'Lintas Baderan - Bremi',
-        basecamp: 'Baderan, Situbondo',
-        durationHours: 35,
-        distanceKm: 42,
-        description: 'Rute lintas melintasi Sabana Cisentor, Rawa Embik, Puncak Rengganis, Puncak Hyang, dan turun di Bremi Probolinggo.',
-        waterSources: ['Mata Air Cisentor', 'Rawa Embik', 'Danau Taman Hidup'],
-        difficulty: 'Challenging'
+            name: "Lintas Baderan - Bremi",
+            basecamp: "Desa Baderan, Sumbermalang, Situbondo",
+            durationHours: 36,
+            distanceKm: 40.0,
+            description: "Jalur pendakian terpanjang di Pulau Jawa melintasi sabana Cikasur, Candi Rengganis, dan Danau Taman Hidup.",
+            waterSources: [
+                  "Mata Air 1",
+                  "Mata Air 2",
+                  "Sungai Cikasur (Selada Air)",
+                  "Cisentor",
+                  "Danau Taman Hidup"
+            ],
+            difficulty: "Challenging",
+            checkpoints: [
+                  {
+                        name: "Basecamp Baderan",
+                        elevation: 780,
+                        distanceKm: 0,
+                        terrain: "Pintu Masuk Wisata Alam Situbondo",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos Mata Air 1",
+                        elevation: 1400,
+                        distanceKm: 8.0,
+                        terrain: "Hutan Tropis & Aliran Pipa Air",
+                        durationMin: 180
+                  },
+                  {
+                        name: "Pos Mata Air 2",
+                        elevation: 1850,
+                        distanceKm: 14.0,
+                        terrain: "Tanjakan Hutan Cemara",
+                        durationMin: 150
+                  },
+                  {
+                        name: "Sabana Cikasur",
+                        elevation: 2200,
+                        distanceKm: 20.0,
+                        terrain: "Padang Rumput Eks-Lapangan Terbang Belanda",
+                        durationMin: 180
+                  },
+                  {
+                        name: "Shelter Cisentor",
+                        elevation: 2450,
+                        distanceKm: 25.0,
+                        terrain: "Pertemuan Sungai & Spot Camp Nyaman",
+                        durationMin: 120
+                  },
+                  {
+                        name: "Rawa Embik",
+                        elevation: 2620,
+                        distanceKm: 28.0,
+                        terrain: "Lembah Rumput Dingin Suhu Beku",
+                        durationMin: 90
+                  },
+                  {
+                        name: "Puncak Rengganis (Situs Sejarah)",
+                        elevation: 2980,
+                        distanceKm: 30.5,
+                        terrain: "Reruntuhan Candi Putri Rengganis",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Puncak Argopuro",
+                        elevation: 3088,
+                        distanceKm: 32.0,
+                        terrain: "Tugu Triangulasi Puncak Tertinggi",
+                        durationMin: 45
+                  },
+                  {
+                        name: "Danau Taman Hidup",
+                        elevation: 1980,
+                        distanceKm: 36.0,
+                        terrain: "Danau Mistis Berselimut Kabut Dermaga Kayu",
+                        durationMin: 180
+                  },
+                  {
+                        name: "Basecamp Bremi",
+                        elevation: 900,
+                        distanceKm: 40.0,
+                        terrain: "Perkebunan Teh Bremi Probolinggo",
+                        durationMin: 120
+                  }
+            ]
       }
-    ],
+],
     bestSeason: 'Mei - September',
     rules: ['Wajib membawa persediaan makanan logistik minimal untuk 5 hari', 'Dilarang merusak artefak kuno']
   },
@@ -615,24 +1495,132 @@ export const INDONESIA_MOUNTAINS: Mountain[] = [
     coordinates: { lat: -6.8925, lng: 108.4069 },
     routes: [
       {
-        name: 'Jalur Apuy',
-        basecamp: 'Argalingga, Majalengka',
-        durationHours: 8,
-        distanceKm: 7.8,
-        description: 'Jalur terpendek dan terfavorit melewati Berod, Arban, Tegal Masawa, dan Goa Walet.',
-        waterSources: ['Pos Berod', 'Goa Walet (musiman)'],
-        difficulty: 'Challenging'
+            name: "Jalur Apuy",
+            basecamp: "Desa Argamukti, Argapura, Majalengka",
+            durationHours: 7,
+            distanceKm: 7.8,
+            description: "Rute terpopuler di sisi barat atap Jawa Barat melintasi Goa Walet dan bibir kawah ganda menganga.",
+            waterSources: [
+                  "Basecamp Apuy",
+                  "Pos 2 (Tegal Pasang - Musiman)",
+                  "Goa Walet (Mata Air Tetesan Gua)"
+            ],
+            difficulty: "Challenging",
+            checkpoints: [
+                  {
+                        name: "Basecamp Apuy",
+                        elevation: 1150,
+                        distanceKm: 0,
+                        terrain: "Perkebunan Sayur & Pintu Masuk",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Arban)",
+                        elevation: 1450,
+                        distanceKm: 1.5,
+                        terrain: "Hutan Pinus Landai",
+                        durationMin: 40
+                  },
+                  {
+                        name: "Pos 2 (Tegal Pasang)",
+                        elevation: 1750,
+                        distanceKm: 3.0,
+                        terrain: "Hutan Tropis Teduh",
+                        durationMin: 50
+                  },
+                  {
+                        name: "Pos 3 (Tegal Masawa)",
+                        elevation: 2050,
+                        distanceKm: 4.5,
+                        terrain: "Tanjakan Tanah Padat",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos 4 (Simpang Lima)",
+                        elevation: 2300,
+                        distanceKm: 5.5,
+                        terrain: "Pertemuan Jalur Palutungan & Apuy",
+                        durationMin: 50
+                  },
+                  {
+                        name: "Pos 5 (Sanghyang Rangkah)",
+                        elevation: 2600,
+                        distanceKm: 6.5,
+                        terrain: "Camp Area Terlindung Pohon Cantigi",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Goa Walet",
+                        elevation: 2950,
+                        distanceKm: 7.2,
+                        terrain: "Ceruk Goa Bebatuan Dingin Sebelum Kawah",
+                        durationMin: 50
+                  },
+                  {
+                        name: "Puncak Kawah Ciremai",
+                        elevation: 3078,
+                        distanceKm: 7.8,
+                        terrain: "Bibir Kaldera Kawah Ganda Atap Jawa Barat",
+                        durationMin: 30
+                  }
+            ]
       },
       {
-        name: 'Jalur Palutungan',
-        basecamp: 'Cisantana, Kuningan',
-        durationHours: 9,
-        distanceKm: 8.8,
-        description: 'Jalur landai dengan banyak pos istirahat, melewati Cigowong dan Tanjakan Assoy.',
-        waterSources: ['Pos Cigowong'],
-        difficulty: 'Moderate'
+            name: "Jalur Palutungan",
+            basecamp: "Desa Cisantana, Cigugur, Kuningan",
+            durationHours: 8.5,
+            distanceKm: 9.8,
+            description: "Rute sisi timur melintasi mata air Cigowong yang melimpah dan hutan pinus asri.",
+            waterSources: [
+                  "Pos Cigowong (Mata Air Aliran Besar)"
+            ],
+            difficulty: "Challenging",
+            checkpoints: [
+                  {
+                        name: "Basecamp Palutungan",
+                        elevation: 1100,
+                        distanceKm: 0,
+                        terrain: "Wisata Curug Palutungan",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Cigowong)",
+                        elevation: 1450,
+                        distanceKm: 2.5,
+                        terrain: "Sumber Air Jernih Paling Melimpah",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos 2 (Kuta)",
+                        elevation: 1700,
+                        distanceKm: 4.0,
+                        terrain: "Hutan Tropis Menanjak",
+                        durationMin: 50
+                  },
+                  {
+                        name: "Pos 3 (Panyadap)",
+                        elevation: 2250,
+                        distanceKm: 6.5,
+                        terrain: "Camp Area Rindang",
+                        durationMin: 80
+                  },
+                  {
+                        name: "Pos 4 (Sanghyang Ropoh)",
+                        elevation: 2650,
+                        distanceKm: 8.2,
+                        terrain: "Tanjakan Batu & Cantigi",
+                        durationMin: 70
+                  },
+                  {
+                        name: "Puncak Ciremai",
+                        elevation: 3078,
+                        distanceKm: 9.8,
+                        terrain: "Puncak Tertinggi 3.078 mdpl",
+                        durationMin: 60
+                  }
+            ]
       }
-    ],
+],
     bestSeason: 'April - Oktober',
     rules: ['Wajib membawa kuota logistik air minimal 3 liter per orang', 'Registrasi barcode online TNGC']
   },
@@ -660,15 +1648,71 @@ export const INDONESIA_MOUNTAINS: Mountain[] = [
     coordinates: { lat: -3.1706, lng: 129.4533 },
     routes: [
       {
-        name: 'Jalur Piliana (Selatan)',
-        basecamp: 'Negeri Piliana, Tehoru',
-        durationHours: 50,
-        distanceKm: 26,
-        description: 'Melewati mata air ajaib Yaune Ninivala, Pos Yaputih, Pos Isilali, hingga Puncak Sialele.',
-        waterSources: ['Mata Air Ninivala', 'Pos Isilali', 'Sungai Wai Fulan'],
-        difficulty: 'Extreme'
+            name: "Jalur Piliana (Selatan)",
+            basecamp: "Negeri Piliana, Tehoru, Maluku Tengah (Pulau Seram)",
+            durationHours: 40,
+            distanceKm: 38.0,
+            description: "Ekspedisi rimba hutan hujan Wallacea menyusuri desa adat Piliana, jembatan gantung, dan lumut purba Pulau Seram.",
+            waterSources: [
+                  "Sungai Yahe",
+                  "Pos Isilali",
+                  "Pos Waifuku",
+                  "High Camp"
+            ],
+            difficulty: "Extreme",
+            checkpoints: [
+                  {
+                        name: "Desa Adat Piliana",
+                        elevation: 400,
+                        distanceKm: 0,
+                        terrain: "Upacara Adat Sirih Pinang Tetua",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Yahe)",
+                        elevation: 750,
+                        distanceKm: 6.0,
+                        terrain: "Sungai Jernih & Hutan Tropis Basah",
+                        durationMin: 120
+                  },
+                  {
+                        name: "Pos 2 (Isilali)",
+                        elevation: 1300,
+                        distanceKm: 14.0,
+                        terrain: "Tanjakan Hutan Rimba Primata Seram",
+                        durationMin: 180
+                  },
+                  {
+                        name: "Pos 3 (Nasapeha)",
+                        elevation: 1850,
+                        distanceKm: 22.0,
+                        terrain: "Punggungan Tebing Terjal Hutan Pakis",
+                        durationMin: 180
+                  },
+                  {
+                        name: "Pos 4 (Waifuku)",
+                        elevation: 2400,
+                        distanceKm: 29.0,
+                        terrain: "Batas Vegetasi Lumut Tebal",
+                        durationMin: 150
+                  },
+                  {
+                        name: "High Camp Bintang",
+                        elevation: 2850,
+                        distanceKm: 34.0,
+                        terrain: "Plataran Tenda Sebelum Puncak",
+                        durationMin: 120
+                  },
+                  {
+                        name: "Puncak Binaiya",
+                        elevation: 3027,
+                        distanceKm: 38.0,
+                        terrain: "Puncak Karst & Tugu Atap Kepulauan Maluku",
+                        durationMin: 90
+                  }
+            ]
       }
-    ],
+],
     bestSeason: 'September - Desember',
     rules: ['Upacara adat Cuci Kaki bersama tetua adat Piliana', 'Dilarang mengenakan baju merah di area sakral tertentu']
   },
@@ -696,24 +1740,133 @@ export const INDONESIA_MOUNTAINS: Mountain[] = [
     coordinates: { lat: -6.7844, lng: 106.9839 },
     routes: [
       {
-        name: 'Jalur Cibodas',
-        basecamp: 'Cibodas, Cianjur',
-        durationHours: 8,
-        distanceKm: 9.6,
-        description: 'Jalur bebatuan rapi melewati Telaga Warna, Air Terjun Cibeureum, Panyancangan, Air Panas, dan Kandang Badak.',
-        waterSources: ['Pos Air Panas', 'Kandang Badak'],
-        difficulty: 'Moderate'
+            name: "Jalur Cibodas",
+            basecamp: "Balai Besar TNGGP Cibodas, Cipanas, Cianjur",
+            durationHours: 7,
+            distanceKm: 9.5,
+            description: "Rute favorit jalur batu tertata rapi melintasi Telaga Biru, air terjun Cibeureum, mata air panas, dan Kandang Badak.",
+            waterSources: [
+                  "Air Terjun Panyancangan",
+                  "Pos Air Panas",
+                  "Kandang Badak"
+            ],
+            difficulty: "Moderate",
+            checkpoints: [
+                  {
+                        name: "Pintu Masuk Cibodas",
+                        elevation: 1425,
+                        distanceKm: 0,
+                        terrain: "Gerbang Taman Nasional Beraspal",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Telaga Biru",
+                        elevation: 1575,
+                        distanceKm: 1.5,
+                        terrain: "Danau Alami Air Hijau Kebiruan",
+                        durationMin: 30
+                  },
+                  {
+                        name: "Rawa Gayonggong",
+                        elevation: 1650,
+                        distanceKm: 2.5,
+                        terrain: "Jembatan Kayu Melintasi Rawa Tropis",
+                        durationMin: 30
+                  },
+                  {
+                        name: "Pos Panyancangan",
+                        elevation: 1700,
+                        distanceKm: 3.0,
+                        terrain: "Simpang Curug Cibeureum",
+                        durationMin: 15
+                  },
+                  {
+                        name: "Kandang Batu",
+                        elevation: 2220,
+                        distanceKm: 5.8,
+                        terrain: "Bebatuan Besar & Lereng Mata Air Panas",
+                        durationMin: 90
+                  },
+                  {
+                        name: "Pos Kandang Badak",
+                        elevation: 2390,
+                        distanceKm: 7.0,
+                        terrain: "Pusat Camp Utama Simpang Gede-Pangrango",
+                        durationMin: 45
+                  },
+                  {
+                        name: "Tanjakan Rantai Kawah",
+                        elevation: 2800,
+                        distanceKm: 8.8,
+                        terrain: "Tebing Cadas Dilengkapi Tali Rantai Baja",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Puncak Gunung Gede",
+                        elevation: 2958,
+                        distanceKm: 9.5,
+                        terrain: "Bibir Kaldera Kawah Ratu & Alun-Alun Surya Kencana",
+                        durationMin: 30
+                  }
+            ]
       },
       {
-        name: 'Jalur Gunung Putri',
-        basecamp: 'Gunung Putri, Cianjur',
-        durationHours: 6,
-        distanceKm: 6.8,
-        description: 'Trek lebih curam dan cepat tembus langsung ke barat Alun-alun Suryakencana.',
-        waterSources: ['Pos 3', 'Alun-Alun Suryakencana'],
-        difficulty: 'Challenging'
+            name: "Jalur Gunung Putri",
+            basecamp: "Desa Sukatani, Pacet, Cianjur",
+            durationHours: 5.5,
+            distanceKm: 6.5,
+            description: "Rute terjal menanjak cepat langsung tembus ke padang edelweiss legendaris Alun-Alun Surya Kencana Barat.",
+            waterSources: [
+                  "Pos 1 (Legok Leunca)",
+                  "Sumber Air Alun-Alun Surya Kencana"
+            ],
+            difficulty: "Challenging",
+            checkpoints: [
+                  {
+                        name: "Pintu Gerbang Gunung Putri",
+                        elevation: 1450,
+                        distanceKm: 0,
+                        terrain: "Perkebunan Sayur Petani",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Legok Leunca)",
+                        elevation: 1650,
+                        distanceKm: 1.5,
+                        terrain: "Hutan Pinus & Pos Registrasi",
+                        durationMin: 40
+                  },
+                  {
+                        name: "Pos 2 (Buntut Lutung)",
+                        elevation: 1950,
+                        distanceKm: 3.0,
+                        terrain: "Tanjakan Tanah Berakar Curam",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos 3 (Simpang Maleber)",
+                        elevation: 2250,
+                        distanceKm: 4.5,
+                        terrain: "Hutan Lumut Hujan Tropis",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Alun-Alun Surya Kencana Barat",
+                        elevation: 2750,
+                        distanceKm: 5.8,
+                        terrain: "Hamparan 50 Hektar Padang Edelweiss",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Puncak Gunung Gede",
+                        elevation: 2958,
+                        distanceKm: 6.5,
+                        terrain: "Puncak Panorama Kawah Berasap",
+                        durationMin: 30
+                  }
+            ]
       }
-    ],
+],
     bestSeason: 'Mei - Oktober',
     rules: ['Wajib booking online TNGGP', 'Dilarang memetik Edelweiss', 'Pemeriksaan botol plastik sekali pakai']
   },
@@ -740,15 +1893,70 @@ export const INDONESIA_MOUNTAINS: Mountain[] = [
     coordinates: { lat: -8.2500, lng: 118.0000 },
     routes: [
       {
-        name: 'Jalur Pancasila',
-        basecamp: 'Desa Pancasila, Dompu',
-        durationHours: 14,
-        distanceKm: 16,
-        description: 'Melewati perkebunan kopi, Pos 1-5 di tengah hutan lebat Nusa Tenggara hingga bibir kaldera.',
-        waterSources: ['Pos 2', 'Pos 5'],
-        difficulty: 'Challenging'
+            name: "Jalur Pancasila",
+            basecamp: "Desa Pancasila, Pekat, Dompu, Sumbawa, NTB",
+            durationHours: 10,
+            distanceKm: 16.0,
+            description: "Rute utama menyusuri rimba lebat Semenanjung Sanggar menuju kaldera letusan terdahsyat tahun 1815.",
+            waterSources: [
+                  "Pos 1 (Kebun Kopi)",
+                  "Pos 2 (Sungai Jernih)",
+                  "Pos 5 (Mata Air Jurang)"
+            ],
+            difficulty: "Challenging",
+            checkpoints: [
+                  {
+                        name: "Basecamp Pancasila",
+                        elevation: 600,
+                        distanceKm: 0,
+                        terrain: "Perkebunan Kopi Tambora",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Pondok Kopi)",
+                        elevation: 950,
+                        distanceKm: 4.0,
+                        terrain: "Jalan Tanah Kebun & Ojek Rimba",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos 2 (Hutan Tropis)",
+                        elevation: 1300,
+                        distanceKm: 7.5,
+                        terrain: "Hutan Rimba Pohon Raksasa",
+                        durationMin: 75
+                  },
+                  {
+                        name: "Pos 3 (Pondok Harapan)",
+                        elevation: 1650,
+                        distanceKm: 10.5,
+                        terrain: "Shelter Istirahat & Vegetasi Basah",
+                        durationMin: 75
+                  },
+                  {
+                        name: "Pos 4 (Batas Rimba)",
+                        elevation: 2100,
+                        distanceKm: 13.0,
+                        terrain: "Hutan Cemara Gunung & Jelatang",
+                        durationMin: 90
+                  },
+                  {
+                        name: "Pos 5 (Camp Terakhir)",
+                        elevation: 2400,
+                        distanceKm: 14.8,
+                        terrain: "Area Tenda Menghadap Sabana Puncak",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Bibir Kaldera Raksasa Tambora",
+                        elevation: 2851,
+                        distanceKm: 16.0,
+                        terrain: "Tebing Kaldera Raksasa Diameter 7 Kilometer",
+                        durationMin: 90
+                  }
+            ]
       }
-    ],
+],
     bestSeason: 'Mei - September',
     rules: ['Dilarang menuruni bibir kaldera tanpa tali pengaman ekspedisi']
   },
@@ -775,15 +1983,68 @@ export const INDONESIA_MOUNTAINS: Mountain[] = [
     coordinates: { lat: -7.3206, lng: 107.8600 },
     routes: [
       {
-        name: 'Jalur Pemancar',
-        basecamp: 'Dayeuhmanggung, Cilawu, Garut',
-        durationHours: 7,
-        distanceKm: 6.2,
-        description: 'Trek akar pohon dan tanah liat terjal tanpa bonus dari Pos 1 hingga Pos 7.',
-        waterSources: ['Hanya ada di Basecamp Pemancar'],
-        difficulty: 'Challenging'
+            name: "Jalur Pemancar",
+            basecamp: "Stasiun Pemancar TV, Dayeuhmangu, Cilawu, Garut",
+            durationHours: 6,
+            distanceKm: 6.2,
+            description: "Rute terpopuler dengan tanjakan tanpa henti di tengah kebun teh dan hutan tropis menuju atap Garut.",
+            waterSources: [
+                  "Basecamp Pemancar (Wajib bawa suplai penuh karena di jalur tidak ada air)"
+            ],
+            difficulty: "Challenging",
+            checkpoints: [
+                  {
+                        name: "Basecamp Pemancar TV",
+                        elevation: 1350,
+                        distanceKm: 0,
+                        terrain: "Area Pemancar & Perkebunan Teh",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Kebun Teh Atas)",
+                        elevation: 1600,
+                        distanceKm: 1.2,
+                        terrain: "Batas Kebun Teh & Pintu Rimba",
+                        durationMin: 35
+                  },
+                  {
+                        name: "Pos 2 (Pintu Rimba)",
+                        elevation: 1850,
+                        distanceKm: 2.2,
+                        terrain: "Hutan Hujan Tropis Mulai Menanjak",
+                        durationMin: 45
+                  },
+                  {
+                        name: "Pos 3 (Camp Pondok)",
+                        elevation: 2100,
+                        distanceKm: 3.2,
+                        terrain: "Shelter Tanah Datar",
+                        durationMin: 45
+                  },
+                  {
+                        name: "Pos 4 (Akar Pohon)",
+                        elevation: 2350,
+                        distanceKm: 4.2,
+                        terrain: "Tanjakan Akar Tegak Tanpa Bonus",
+                        durationMin: 50
+                  },
+                  {
+                        name: "Pos 6 (Bayangan)",
+                        elevation: 2680,
+                        distanceKm: 5.5,
+                        terrain: "Batas Vegetasi & Tempat Berkemah",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Puncak Cikuray (Bangunan Pos)",
+                        elevation: 2821,
+                        distanceKm: 6.2,
+                        terrain: "Bangunan Gardu Beton Puncak Lautan Awan Garut",
+                        durationMin: 45
+                  }
+            ]
       }
-    ],
+],
     bestSeason: 'Mei - September',
     rules: ['Tidak ada sumber air di jalur pendakian, wajib membawa suplai penuh dari basecamp']
   },
@@ -855,15 +2116,62 @@ export const INDONESIA_MOUNTAINS: Mountain[] = [
     coordinates: { lat: -7.3200, lng: 107.7300 },
     routes: [
       {
-        name: 'Jalur Camp David',
-        basecamp: 'Cisurupan, Garut',
-        durationHours: 4,
-        distanceKm: 5.5,
-        description: 'Jalur relatif landai dan beraspal di awal, melintasi Kawah Mas, Pos Gardu Pandang, hingga Pondok Saladah.',
-        waterSources: ['Pondok Saladah', 'Gober Hut'],
-        difficulty: 'Beginner'
+            name: "Jalur Camp David",
+            basecamp: "Kawasan Wisata Taman Wisata Alam Papandayan, Cisurupan, Garut",
+            durationHours: 4,
+            distanceKm: 5.5,
+            description: "Rute ramah pemula dan keluarga melintasi kawah belerang mendesis, Hutan Mati nan puitis, dan padang edelweiss Tegal Alun.",
+            waterSources: [
+                  "Basecamp Camp David",
+                  "Pondok Saladah (Aliran Sungai Jernih)"
+            ],
+            difficulty: "Beginner",
+            checkpoints: [
+                  {
+                        name: "Gerbang Camp David",
+                        elevation: 1800,
+                        distanceKm: 0,
+                        terrain: "Jalan Aspal Parkir Wisata & Warung",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Kawah Belerang Papandayan",
+                        elevation: 2050,
+                        distanceKm: 1.5,
+                        terrain: "Trek Bebatuan Berasap Belerang Kuning",
+                        durationMin: 45
+                  },
+                  {
+                        name: "Hutan Mati (Dead Forest)",
+                        elevation: 2250,
+                        distanceKm: 3.0,
+                        terrain: "Lanskap Pohon Cantigi Kering Eksotis",
+                        durationMin: 40
+                  },
+                  {
+                        name: "Pondok Saladah Camp Area",
+                        elevation: 2288,
+                        distanceKm: 3.8,
+                        terrain: "Lembah Rumput Tenda & Sumber Air Alami",
+                        durationMin: 25
+                  },
+                  {
+                        name: "Tegal Alun Padang Edelweiss",
+                        elevation: 2500,
+                        distanceKm: 4.8,
+                        terrain: "Padang Rumput Bunga Abadi Terluas",
+                        durationMin: 45
+                  },
+                  {
+                        name: "Puncak Tegal Panjang",
+                        elevation: 2665,
+                        distanceKm: 5.5,
+                        terrain: "Puncak Perbukitan Hutan Lindung",
+                        durationMin: 30
+                  }
+            ]
       }
-    ],
+],
     bestSeason: 'Sepanjang Tahun',
     rules: ['Dilarang mendirikan tenda di Hutan Mati dan Tegal Alun demi konservasi']
   },
@@ -891,15 +2199,63 @@ export const INDONESIA_MOUNTAINS: Mountain[] = [
     coordinates: { lat: -0.6631, lng: 112.7058 },
     routes: [
       {
-        name: 'Jalur Rantau Malam',
-        basecamp: 'Desa Rantau Malam, Katingan',
-        durationHours: 72,
-        distanceKm: 32,
-        description: 'Menyusuri hulu sungai Katingan, hutan lumut primer, melewati Pos Koridor hingga Puncak Kakam.',
-        waterSources: ['Sungai Samba', 'Pos Sungai Katingan', 'Camp Hulu'],
-        difficulty: 'Extreme'
+            name: "Jalur Rantau Malam",
+            basecamp: "Desa Rantau Malam, Serawai, Sintang, Kalimantan Barat",
+            durationHours: 40,
+            distanceKm: 42.0,
+            description: "Ekspedisi rimba pedalaman jantung Kalimantan melewati perahu ces sungai deras dan hutan lumut primer kaya lintah pacet.",
+            waterSources: [
+                  "Hulu Sungai Samba",
+                  "Pos Belaban",
+                  "Kolam Jodoh"
+            ],
+            difficulty: "Extreme",
+            checkpoints: [
+                  {
+                        name: "Desa Rantau Malam",
+                        elevation: 150,
+                        distanceKm: 0,
+                        terrain: "Dusun Dayak Limbai & Upacara Adat Ngukuih",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Hulu Sungai Samba",
+                        elevation: 350,
+                        distanceKm: 10.0,
+                        terrain: "Susur Sungai Perahu Klotok & Jeram",
+                        durationMin: 180
+                  },
+                  {
+                        name: "Pos Belaban",
+                        elevation: 850,
+                        distanceKm: 18.0,
+                        terrain: "Hutan Hujan Dipterokarpa Raksasa",
+                        durationMin: 240
+                  },
+                  {
+                        name: "Pos Linang",
+                        elevation: 1400,
+                        distanceKm: 26.0,
+                        terrain: "Tanjakan Rimba Rapat Pacet",
+                        durationMin: 210
+                  },
+                  {
+                        name: "Pos Kolam Jodoh",
+                        elevation: 1850,
+                        distanceKm: 34.0,
+                        terrain: "Mata Air Sejuk Genangan Alami",
+                        durationMin: 180
+                  },
+                  {
+                        name: "Puncak Kakam Bukit Raya",
+                        elevation: 2278,
+                        distanceKm: 42.0,
+                        terrain: "Puncak Hutan Lumut Lumut Tebal Atap Borneo",
+                        durationMin: 150
+                  }
+            ]
       }
-    ],
+],
     bestSeason: 'Juli - September',
     rules: ['Upacara adat Ngukir Kayu sebelum mendaki', 'Wajib didampingi porter/pemandu adat Dayak']
   },
@@ -926,15 +2282,104 @@ export const INDONESIA_MOUNTAINS: Mountain[] = [
     coordinates: { lat: -6.7167, lng: 106.7333 },
     routes: [
       {
-        name: 'Jalur Pasir Reungit',
-        basecamp: 'Pamijahan, Bogor',
-        durationHours: 8,
-        distanceKm: 7.2,
-        description: 'Melintasi Kawah Ratu dengan kepulan uap belerang sebelum mendaki punggungan terjal Salak 1.',
-        waterSources: ['Pos Bajuri', 'Sungai dekat Kawah Ratu'],
-        difficulty: 'Expert'
+            name: "Jalur Pasir Reungit",
+            basecamp: "Kawasan Wisata Gunung Bunder, Pamijahan, Bogor",
+            durationHours: 7,
+            distanceKm: 6.5,
+            description: "Rute petualangan menantang melintasi kawah aktif Kawah Ratu yang mengeluarkan gas belerang dan hutan lumut licin.",
+            waterSources: [
+                  "Pos 1 (Mata Air)",
+                  "Aliran Sungai Kawah Ratu (Hati-hati belerang)"
+            ],
+            difficulty: "Challenging",
+            checkpoints: [
+                  {
+                        name: "Basecamp Pasir Reungit",
+                        elevation: 1100,
+                        distanceKm: 0,
+                        terrain: "Pintu Gerbang Curug Cigamea",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 Mata Air",
+                        elevation: 1350,
+                        distanceKm: 1.8,
+                        terrain: "Hutan Tropis Basah & Aliran Pipa",
+                        durationMin: 45
+                  },
+                  {
+                        name: "Kawah Ratu Ceruk Belerang",
+                        elevation: 1437,
+                        distanceKm: 3.2,
+                        terrain: "Kawah Lumpur Aktif & Aliran Sungai Hangat",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos Hutan Lumut Rindang",
+                        elevation: 1850,
+                        distanceKm: 5.0,
+                        terrain: "Akar Licin Lembap & Tebing Berlumpur",
+                        durationMin: 90
+                  },
+                  {
+                        name: "Puncak Salak 1 (Puncak Manik)",
+                        elevation: 2211,
+                        distanceKm: 6.5,
+                        terrain: "Puncak Bersejarah Makam Mbah Manik & Pohon Rimbun",
+                        durationMin: 90
+                  }
+            ]
+      },
+      {
+            name: "Jalur Cimelati",
+            basecamp: "Desa Pasawahan, Cicurug, Sukabumi",
+            durationHours: 6,
+            distanceKm: 5.5,
+            description: "Rute terjal langsung dari arah Sukabumi tanpa melewati kawah aktif, trek tanah padat menanjak konstan.",
+            waterSources: [
+                  "Pos 1 (Air Terjun Kecil)",
+                  "Pos 3 (Mata Air Cimelati)"
+            ],
+            difficulty: "Challenging",
+            checkpoints: [
+                  {
+                        name: "Pintu Rimba Cimelati",
+                        elevation: 1050,
+                        distanceKm: 0,
+                        terrain: "Perkebunan Warga Cicurug",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Air Terjun)",
+                        elevation: 1300,
+                        distanceKm: 1.5,
+                        terrain: "Aliran Air Jernih & Hutan Tropis",
+                        durationMin: 45
+                  },
+                  {
+                        name: "Pos 2 (Batu Tulis)",
+                        elevation: 1600,
+                        distanceKm: 3.0,
+                        terrain: "Tanjakan Tanah Padat",
+                        durationMin: 50
+                  },
+                  {
+                        name: "Pos 3 (Tanjakan Rantai)",
+                        elevation: 1950,
+                        distanceKm: 4.5,
+                        terrain: "Akar Terjal Pegangan Tali Webbing",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Puncak Salak 1 Manik",
+                        elevation: 2211,
+                        distanceKm: 5.5,
+                        terrain: "Plataran Puncak Tertinggi Gunung Salak",
+                        durationMin: 45
+                  }
+            ]
       }
-    ],
+],
     bestSeason: 'Juni - September',
     rules: ['Wajib membawa kompas & GPS navigasi offline', 'Dilarang menghirup gas beracun di ceruk Kawah Ratu']
   },
@@ -1090,15 +2535,95 @@ export const INDONESIA_MOUNTAINS: Mountain[] = [
     coordinates: { lat: -8.3433, lng: 115.5083 },
     routes: [
       {
-        name: 'Jalur Pura Besakih',
-        basecamp: 'Besakih, Rendang, Karangasem',
-        durationHours: 12,
-        distanceKm: 7.5,
-        description: 'Rute langsung menuju titik tertinggi 3.142 mdpl melewati hutan suci dan lereng bebatuan terjal.',
-        waterSources: ['Tidak ada di jalur, wajib bawa dari Besakih'],
-        difficulty: 'Expert'
+            name: "Jalur Pura Pasar Agung",
+            basecamp: "Pura Pasar Agung, Sebudi, Selat, Karangasem, Bali",
+            durationHours: 6,
+            distanceKm: 5.0,
+            description: "Rute tersingkat menuju bibir kawah kawah selatan Gunung Agung melintasi hutan pinus dan lereng cadas pasir.",
+            waterSources: [
+                  "Basecamp Pura Pasar Agung (Wajib bawa suplai air penuh dari bawah)"
+            ],
+            difficulty: "Expert",
+            checkpoints: [
+                  {
+                        name: "Pura Pasar Agung",
+                        elevation: 1550,
+                        distanceKm: 0,
+                        terrain: "Pintu Pura Suci & Tangga Beton",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Batas Hutan Pinus Cemara",
+                        elevation: 2050,
+                        distanceKm: 1.8,
+                        terrain: "Hutan Rindang Berangsur Terbuka",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Lereng Cadas Pasir Lepas",
+                        elevation: 2600,
+                        distanceKm: 3.5,
+                        terrain: "Batuan Andesit Vulkanik Curam 40 Derajat",
+                        durationMin: 90
+                  },
+                  {
+                        name: "Bibir Kawah Puncak Pasar Agung",
+                        elevation: 3031,
+                        distanceKm: 5.0,
+                        terrain: "Tebing Kawah Menganga & Pemandangan Pulau Bali 360",
+                        durationMin: 80
+                  }
+            ]
+      },
+      {
+            name: "Jalur Pura Besakih",
+            basecamp: "Desa Besakih, Rendang, Karangasem, Bali",
+            durationHours: 10,
+            distanceKm: 7.5,
+            description: "Rute terpanjang menuju titik absolut tertinggi Gunung Agung 3.142 mdpl melewati jalur hutan adat sakral.",
+            waterSources: [
+                  "Pos Tirta Giri Suci (Mata Air Suci Adat)"
+            ],
+            difficulty: "Expert",
+            checkpoints: [
+                  {
+                        name: "Pura Pengubengan Besakih",
+                        elevation: 1000,
+                        distanceKm: 0,
+                        terrain: "Kompleks Pura Agung Besakih",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 Hutan Lindung",
+                        elevation: 1500,
+                        distanceKm: 2.2,
+                        terrain: "Hutan Hujan Pegunungan Lebat",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Pos 2 (Tirta Giri Suci)",
+                        elevation: 2000,
+                        distanceKm: 4.0,
+                        terrain: "Mata Air Suci & Tempat Sembahyang Pemandu",
+                        durationMin: 75
+                  },
+                  {
+                        name: "Pos 3 (Pondok Monyet)",
+                        elevation: 2500,
+                        distanceKm: 5.8,
+                        terrain: "Batas Vegetasi Hutan Kerdil",
+                        durationMin: 80
+                  },
+                  {
+                        name: "Puncak Sejati Gunung Agung",
+                        elevation: 3142,
+                        distanceKm: 7.5,
+                        terrain: "Puncak Tertinggi Atap Pulau Dewata Bali",
+                        durationMin: 90
+                  }
+            ]
       }
-    ],
+],
     bestSeason: 'April - Oktober',
     rules: ['Wajib berpakaian sopan dan menghormati hari suci keagamaan Hindu Bali', 'Wajib dipandu guide lokal berlisensi']
   },
@@ -1168,14 +2693,54 @@ export const INDONESIA_MOUNTAINS: Mountain[] = [
     coordinates: { lat: -7.5407, lng: 110.4457 },
     routes: [
       {
-        name: 'Jalur Selo (Tutup)',
-        basecamp: 'New Selo, Boyolali',
-        durationHours: 6,
-        description: 'Trek bebatuan terjal menuju Pasar Bubrah sebelum batas kubah lava puncak.',
-        waterSources: ['Tidak ada'],
-        difficulty: 'Expert'
+            name: "Jalur Selo (Status Ditutup)",
+            basecamp: "Desa Plalangan, Lencoh, Selo, Boyolali",
+            durationHours: 5,
+            distanceKm: 4.5,
+            description: "Rute utara menuju Pasar Bubrah berhadapan dengan kubah lava aktif Gunung Merapi (saat ini ditutup demi keselamatan).",
+            waterSources: [
+                  "Basecamp Selo"
+            ],
+            difficulty: "Challenging",
+            checkpoints: [
+                  {
+                        name: "Basecamp Selo Merapi",
+                        elevation: 1550,
+                        distanceKm: 0,
+                        terrain: "Gerbang Taman Nasional Gunung Merapi",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Bebauan)",
+                        elevation: 1850,
+                        distanceKm: 1.5,
+                        terrain: "Jalan Tanah Perkebunan Sayur",
+                        durationMin: 40
+                  },
+                  {
+                        name: "Pos 2 (Watu Belah)",
+                        elevation: 2200,
+                        distanceKm: 2.8,
+                        terrain: "Trek Bebatuan Vulkanik Kering",
+                        durationMin: 50
+                  },
+                  {
+                        name: "Pasar Bubrah (Batas Akhir)",
+                        elevation: 2600,
+                        distanceKm: 4.0,
+                        terrain: "Hamparan Pasir & Batuan Kaki Kubah Lava",
+                        durationMin: 60
+                  },
+                  {
+                        name: "Puncak Garuda (Kubah Lava)",
+                        elevation: 2930,
+                        distanceKm: 4.5,
+                        terrain: "Puncak Kubah Lava Berasap Sulfatara",
+                        durationMin: 45
+                  }
+            ]
       }
-    ],
+],
     bestSeason: 'Menunggu status PVMBG Normal',
     rules: ['Dilarang keras melintasi radius bahaya 3 km dari puncak']
   },
@@ -1202,15 +2767,47 @@ export const INDONESIA_MOUNTAINS: Mountain[] = [
     coordinates: { lat: -8.2417, lng: 115.3750 },
     routes: [
       {
-        name: 'Jalur Toya Bungkah',
-        basecamp: 'Toya Bungkah, Kintamani',
-        durationHours: 2,
-        distanceKm: 3.5,
-        description: 'Trek berpasir dan batuan vulkanik hitam dengan tingkat kemiringan moderat.',
-        waterSources: ['Warung Puncak'],
-        difficulty: 'Beginner'
+            name: "Jalur Toya Bungkah",
+            basecamp: "Desa Batur Tengah, Kintamani, Bangli, Bali",
+            durationHours: 2.5,
+            distanceKm: 3.8,
+            description: "Trek sunrise terpopuler di Bali menyusuri pasir lava hitam menghadap Danau Batur dan Gunung Abang.",
+            waterSources: [
+                  "Warung Kopi Puncak Batur"
+            ],
+            difficulty: "Beginner",
+            checkpoints: [
+                  {
+                        name: "Basecamp Toya Bungkah",
+                        elevation: 1050,
+                        distanceKm: 0,
+                        terrain: "Jalan Aspal Pemandian Air Panas Batur",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 Hutan Pinus Kintamani",
+                        elevation: 1300,
+                        distanceKm: 1.5,
+                        terrain: "Jalur Tanah Pasir Hitam Vulkanik",
+                        durationMin: 30
+                  },
+                  {
+                        name: "Pos 2 Warung Kopi Sunrise",
+                        elevation: 1550,
+                        distanceKm: 2.8,
+                        terrain: "Punggungan Batuan Lava Mengering",
+                        durationMin: 40
+                  },
+                  {
+                        name: "Puncak Kawah Kaldera Batur",
+                        elevation: 1717,
+                        distanceKm: 3.8,
+                        terrain: "Bibir Kaldera Menghadap Sunrise Danau Batur",
+                        durationMin: 30
+                  }
+            ]
       }
-    ],
+],
     bestSeason: 'Sepanjang Tahun',
     rules: ['Gunakan alas kaki anti-selip di pasir vulkanik']
   },
@@ -1237,15 +2834,55 @@ export const INDONESIA_MOUNTAINS: Mountain[] = [
     coordinates: { lat: -7.3872, lng: 110.3667 },
     routes: [
       {
-        name: 'Jalur Sawit',
-        basecamp: 'Dusun Sawit, Girirejo, Ngablak',
-        durationHours: 2,
-        distanceKm: 2.2,
-        description: 'Jalur bertangga batu dan tanah rapi melewati hutan pinus rimbun.',
-        waterSources: ['Basecamp & Warung Puncak'],
-        difficulty: 'Beginner'
+            name: "Jalur Sawit",
+            basecamp: "Dusun Sawit, Girirejo, Ngablak, Magelang",
+            durationHours: 2,
+            distanceKm: 2.5,
+            description: "Rute terfavorit pemula untuk tektok santai dan menikmati panorama punggungan punggung sapi 360 derajat.",
+            waterSources: [
+                  "Pos 2 (Mata Air Dewandaru)",
+                  "Warung Puncak"
+            ],
+            difficulty: "Beginner",
+            checkpoints: [
+                  {
+                        name: "Basecamp Sawit",
+                        elevation: 1300,
+                        distanceKm: 0,
+                        terrain: "Pintu Gerbang & Warung Dusun Sawit",
+                        durationMin: 0
+                  },
+                  {
+                        name: "Pos 1 (Kemuning)",
+                        elevation: 1450,
+                        distanceKm: 0.8,
+                        terrain: "Hutan Pinus Asri Landai",
+                        durationMin: 20
+                  },
+                  {
+                        name: "Pos 2 (Dewandaru)",
+                        elevation: 1580,
+                        distanceKm: 1.6,
+                        terrain: "Sumber Air Suci & Undakan Tangga Tanah",
+                        durationMin: 25
+                  },
+                  {
+                        name: "Puncak Alap-alap",
+                        elevation: 1690,
+                        distanceKm: 2.1,
+                        terrain: "Punggungan Sabana Sempit Terbuka",
+                        durationMin: 20
+                  },
+                  {
+                        name: "Puncak Makam & Puncak Andong",
+                        elevation: 1726,
+                        distanceKm: 2.5,
+                        terrain: "Puncak Panorama 360 Derajat Menghadap Merbabu",
+                        durationMin: 15
+                  }
+            ]
       }
-    ],
+],
     bestSeason: 'Sepanjang Tahun',
     rules: ['Dilarang membuang puntung rokok sembarangan']
   }
