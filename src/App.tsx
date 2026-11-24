@@ -71,7 +71,12 @@ export function App() {
       case 'gear':
         return <SmartGearChecklist />;
       case 'weather':
-        return <WeatherInfo />;
+        return (
+          <WeatherInfo
+            initialMountainId={selectedMountainId}
+            setSelectedMountainId={setSelectedMountainId}
+          />
+        );
       case 'navigator':
         return <TrailNavigator />;
       case 'emergency':

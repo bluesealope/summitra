@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Mountain, 
   MapPin, 
@@ -32,6 +32,7 @@ import {
 import { INDONESIA_MOUNTAINS } from '../../data/mountains';
 import { usePlanner } from '../../context/PlannerContext';
 import { useAuth } from '../../context/AuthContext';
+import { fetchLiveBMKGWeather, MountainWeatherData, BMKG_MOUNTAIN_LOCATIONS } from '../../data/mountainWeatherBMKG';
 
 interface MountainDetailProps {
   mountainId: string;
@@ -75,6 +76,11 @@ export const MountainDetail: React.FC<MountainDetailProps> = ({
   const [storyTips, setStoryTips] = useState('');
   const [storyImage, setStoryImage] = useState('');
   const [commentInputs, setCommentInputs] = useState<{ [key: string]: string }>({});
+  const [bmkgWeather, setBmkgWeather] = useState<MountainWeatherData | null>(null);
+
+  useEffect(() => {
+    fetchLiveBMKGWeather(mountain.id).then(setBmkgWeather);
+  }, [mountain.id]);
 
   const mountainStories = communityPosts.filter(
     p => p.mountainId === mountain.id || p.mountainTagged?.toLowerCase().includes(mountain.name.toLowerCase())
@@ -471,16 +477,71 @@ export const MountainDetail: React.FC<MountainDetailProps> = ({
               <span>Buka Trail Navigator Peta</span>
             </button>
 
-            <button
-              onClick={() => {
-                setActivePage('weather');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="w-full py-3 rounded-xl border border-sage-200 dark:border-summitDark-border text-forest dark:text-cream font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-forest/5 dark:hover:bg-summitDark-light transition-colors"
-            >
-              <CloudSun className="w-4 h-4 text-amber-500" />
-              <span>Cek Prakiraan Cuaca</span>
-            </button>
+            {/* Live BMKG Weather Mini Widget */}
+            <div className="p-4 rounded-2xl bg-forest/5 dark:bg-summitDark-light border border-sage-200/60 dark:border-summitDark-border space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="text-[10px] font-black uppercase tracking-wider text-forest dark:text-sage">
+                    Live Cuaca BMKG
+                  </span>
+                </div>
+                <span className="text-[9px] text-summitDark/50 dark:text-cream/50 font-mono">
+                  {bmkgWeather?.locationInfo.adm4 || 'BMKG API'}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-white dark:bg-summitDark-card border border-sage-200/50 dark:border-summitDark-border flex items-center justify-center p-1 shrink-0">
+                    {bmkgWeather?.current.iconUrl ? (
+                      <img 
+                        src={bmkgWeather.current.iconUrl} 
+                        alt={bmkgWeather.current.weatherDesc} 
+                        className="w-full h-full object-contain"
+                        onError={(e) => {
+                          (e.target as HTMLElement).style.display = 'none';
+                        }}
+                      />
+                    ) : (
+                      <CloudSun className="w-5 h-5 text-amber-500" />
+                    )}
+                  </div>
+                  <div>
+                    <h5 className="font-display font-bold text-xs text-forest dark:text-cream">
+                      {bmkgWeather?.current.weatherDesc || 'Memuat Cuaca...'}
+                    </h5>
+                    <p className="text-[10px] text-summitDark/60 dark:text-cream/60">
+                      Angin {bmkgWeather?.current.windSpeed ?? '--'} km/h • Lembab {bmkgWeather?.current.humidity ?? '--'}%
+                    </p>
+                  </div>
+                </div>
+
+                <div className="text-right">
+                  <div className="flex items-baseline justify-end gap-0.5">
+                    <span className="font-display text-lg font-black text-forest dark:text-cream">
+                      {bmkgWeather?.current.tempSummit ?? '--'}°
+                    </span>
+                    <span className="text-xs font-bold text-sage">C</span>
+                  </div>
+                  <span className="text-[9px] text-summitDark/50 dark:text-cream/50 block">
+                    Puncak (Base {bmkgWeather?.current.tempBase ?? '--'}°)
+                  </span>
+                </div>
+              </div>
+
+              <button
+                onClick={() => {
+                  setSelectedMountainId(mountain.id);
+                  setActivePage('weather');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="w-full py-2.5 rounded-xl bg-forest text-cream hover:bg-forest-800 dark:bg-sage dark:text-summitDark dark:hover:bg-sage-400 font-bold text-[10px] uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-sm"
+              >
+                <CloudSun className="w-3.5 h-3.5" />
+                <span>Prakiraan 3 Hari Penuh BMKG</span>
+              </button>
+            </div>
           </div>
 
           {/* Quick AI Consultation Banner */}

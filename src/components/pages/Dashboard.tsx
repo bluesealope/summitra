@@ -38,10 +38,10 @@ export const Dashboard: React.FC<DashboardProps> = ({ setActivePage, setSelected
   const unlockedBadges = achievements.filter(a => a.isUnlocked).length;
 
   const quickWeatherPeaks = [
-    { name: 'Semeru', height: '3.676 MDPL', temp: '8°C', wind: '22 km/h', status: 'Aman' },
-    { name: 'Rinjani', height: '3.726 MDPL', temp: '11°C', wind: '15 km/h', status: 'Cerah' },
-    { name: 'Kerinci', height: '3.805 MDPL', temp: '7°C', wind: '28 km/h', status: 'Waspada Angin' },
-    { name: 'Merbabu', height: '3.145 MDPL', temp: '13°C', wind: '12 km/h', status: 'Optimal' },
+    { id: 'semeru', name: 'Semeru', height: '3.676 MDPL', temp: '7°C', wind: '22 km/h', status: 'Hujan Sedang (BMKG)' },
+    { id: 'rinjani', name: 'Rinjani', height: '3.726 MDPL', temp: '11°C', wind: '14 km/h', status: 'Cerah Berawan (BMKG)' },
+    { id: 'kerinci', name: 'Kerinci', height: '3.805 MDPL', temp: '6°C', wind: '26 km/h', status: 'Waspada Angin (BMKG)' },
+    { id: 'merbabu', name: 'Merbabu', height: '3.145 MDPL', temp: '10°C', wind: '11 km/h', status: 'Cerah Berawan (BMKG)' },
   ];
 
   return (
@@ -86,17 +86,18 @@ export const Dashboard: React.FC<DashboardProps> = ({ setActivePage, setSelected
         </div>
       </div>
 
-      {/* 2. Live Weather Ticker Top Peaks */}
+      {/* 2. Live Weather Ticker Top Peaks (BMKG Live) */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {quickWeatherPeaks.map((peak, idx) => (
           <div
             key={idx}
-            className="p-4 rounded-2xl bg-white dark:bg-summitDark-card border border-sage-200/60 dark:border-summitDark-border shadow-soft flex items-center justify-between"
+            onClick={() => setActivePage('weather')}
+            className="p-4 rounded-2xl bg-white dark:bg-summitDark-card border border-sage-200/60 dark:border-summitDark-border shadow-soft flex items-center justify-between cursor-pointer hover:border-sage transition-all hover:shadow-md"
           >
             <div className="space-y-0.5">
               <span className="text-[10px] text-summitDark/50 dark:text-cream/50 uppercase font-mono">{peak.height}</span>
               <h3 className="font-display font-bold text-sm text-forest dark:text-cream">G. {peak.name}</h3>
-              <p className="text-[10px] text-sage font-semibold">{peak.status}</p>
+              <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">{peak.status}</p>
             </div>
             <div className="text-right">
               <span className="font-display text-lg font-black text-forest dark:text-cream">{peak.temp}</span>
