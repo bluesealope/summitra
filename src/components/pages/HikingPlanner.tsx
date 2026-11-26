@@ -17,6 +17,7 @@ import {
 import { usePlanner } from '../../context/PlannerContext';
 import { INDONESIA_MOUNTAINS } from '../../data/mountains';
 import { formatRupiah } from '../../utils/formatters';
+import { RupiahInput } from '../common/RupiahInput';
 
 export const HikingPlanner: React.FC = () => {
   const { budget, updateBudget, totalBudget, hikingPlans, addHikingPlan } = usePlanner();
@@ -169,19 +170,10 @@ export const HikingPlanner: React.FC = () => {
               <label className="font-bold text-summitDark dark:text-cream block">
                 1. Transportasi (Tiket Kereta / Bus / Bensin / Ojek Basecamp)
               </label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-sage">Rp</span>
-                <input
-                  type="number"
-                  value={budget.transportation}
-                  onChange={(e) => updateBudget('transportation', Number(e.target.value) || 0)}
-                  className="w-full pl-12 pr-4 py-2.5 rounded-xl bg-cream/40 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border font-mono font-bold text-sm text-forest dark:text-cream"
-                />
-              </div>
-              <div className="flex justify-between items-center text-[10px] text-sage font-mono font-semibold pt-0.5">
-                <span>Format Standar:</span>
-                <span className="font-bold text-forest dark:text-cream">{formatRupiah(budget.transportation)}</span>
-              </div>
+              <RupiahInput
+                value={budget.transportation}
+                onChange={(val) => updateBudget('transportation', val)}
+              />
             </div>
 
             {/* 2. Simaksi */}
@@ -189,19 +181,10 @@ export const HikingPlanner: React.FC = () => {
               <label className="font-bold text-summitDark dark:text-cream block">
                 2. Tiket Masuk & Asuransi (Simaksi Resmi {selectedMountain.name})
               </label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-sage">Rp</span>
-                <input
-                  type="number"
-                  value={budget.simaksiTicket}
-                  onChange={(e) => updateBudget('simaksiTicket', Number(e.target.value) || 0)}
-                  className="w-full pl-12 pr-4 py-2.5 rounded-xl bg-cream/40 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border font-mono font-bold text-sm text-forest dark:text-cream"
-                />
-              </div>
-              <div className="flex justify-between items-center text-[10px] text-sage font-mono font-semibold pt-0.5">
-                <span>Format Standar:</span>
-                <span className="font-bold text-forest dark:text-cream">{formatRupiah(budget.simaksiTicket)}</span>
-              </div>
+              <RupiahInput
+                value={budget.simaksiTicket}
+                onChange={(val) => updateBudget('simaksiTicket', val)}
+              />
             </div>
 
             {/* 3. Logistik */}
@@ -209,19 +192,10 @@ export const HikingPlanner: React.FC = () => {
               <label className="font-bold text-summitDark dark:text-cream block">
                 3. Logistik Makanan, Air Mineral & Gas Kompor
               </label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-sage">Rp</span>
-                <input
-                  type="number"
-                  value={budget.logistics}
-                  onChange={(e) => updateBudget('logistics', Number(e.target.value) || 0)}
-                  className="w-full pl-12 pr-4 py-2.5 rounded-xl bg-cream/40 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border font-mono font-bold text-sm text-forest dark:text-cream"
-                />
-              </div>
-              <div className="flex justify-between items-center text-[10px] text-sage font-mono font-semibold pt-0.5">
-                <span>Format Standar:</span>
-                <span className="font-bold text-forest dark:text-cream">{formatRupiah(budget.logistics)}</span>
-              </div>
+              <RupiahInput
+                value={budget.logistics}
+                onChange={(val) => updateBudget('logistics', val)}
+              />
             </div>
 
             {/* 4. Sewa Peralatan */}
@@ -229,19 +203,10 @@ export const HikingPlanner: React.FC = () => {
               <label className="font-bold text-summitDark dark:text-cream block">
                 4. Sewa Peralatan (Tenda, Matras, SB, Carrier)
               </label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-sage">Rp</span>
-                <input
-                  type="number"
-                  value={budget.gearRental}
-                  onChange={(e) => updateBudget('gearRental', Number(e.target.value) || 0)}
-                  className="w-full pl-12 pr-4 py-2.5 rounded-xl bg-cream/40 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border font-mono font-bold text-sm text-forest dark:text-cream"
-                />
-              </div>
-              <div className="flex justify-between items-center text-[10px] text-sage font-mono font-semibold pt-0.5">
-                <span>Format Standar:</span>
-                <span className="font-bold text-forest dark:text-cream">{formatRupiah(budget.gearRental)}</span>
-              </div>
+              <RupiahInput
+                value={budget.gearRental}
+                onChange={(val) => updateBudget('gearRental', val)}
+              />
             </div>
 
             {/* 5. Penginapan */}
@@ -249,19 +214,10 @@ export const HikingPlanner: React.FC = () => {
               <label className="font-bold text-summitDark dark:text-cream block">
                 5. Penginapan / Homestay Basecamp Pra-Pendakian
               </label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-sage">Rp</span>
-                <input
-                  type="number"
-                  value={budget.lodging}
-                  onChange={(e) => updateBudget('lodging', Number(e.target.value) || 0)}
-                  className="w-full pl-12 pr-4 py-2.5 rounded-xl bg-cream/40 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border font-mono font-bold text-sm text-forest dark:text-cream"
-                />
-              </div>
-              <div className="flex justify-between items-center text-[10px] text-sage font-mono font-semibold pt-0.5">
-                <span>Format Standar:</span>
-                <span className="font-bold text-forest dark:text-cream">{formatRupiah(budget.lodging)}</span>
-              </div>
+              <RupiahInput
+                value={budget.lodging}
+                onChange={(val) => updateBudget('lodging', val)}
+              />
             </div>
 
             {/* 6. Guide / Porter */}
@@ -269,19 +225,10 @@ export const HikingPlanner: React.FC = () => {
               <label className="font-bold text-summitDark dark:text-cream block">
                 6. Jasa Guide Lokal & Porter
               </label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-sage">Rp</span>
-                <input
-                  type="number"
-                  value={budget.guideOrPorter}
-                  onChange={(e) => updateBudget('guideOrPorter', Number(e.target.value) || 0)}
-                  className="w-full pl-12 pr-4 py-2.5 rounded-xl bg-cream/40 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border font-mono font-bold text-sm text-forest dark:text-cream"
-                />
-              </div>
-              <div className="flex justify-between items-center text-[10px] text-sage font-mono font-semibold pt-0.5">
-                <span>Format Standar:</span>
-                <span className="font-bold text-forest dark:text-cream">{formatRupiah(budget.guideOrPorter)}</span>
-              </div>
+              <RupiahInput
+                value={budget.guideOrPorter}
+                onChange={(val) => updateBudget('guideOrPorter', val)}
+              />
             </div>
 
             {/* 7. Dana Darurat */}
@@ -289,19 +236,10 @@ export const HikingPlanner: React.FC = () => {
               <label className="font-bold text-summitDark dark:text-cream block">
                 7. Dana Darurat & Biaya Tak Terduga (Wajib dicadangkan)
               </label>
-              <div className="relative">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-sage">Rp</span>
-                <input
-                  type="number"
-                  value={budget.emergencyFund}
-                  onChange={(e) => updateBudget('emergencyFund', Number(e.target.value) || 0)}
-                  className="w-full pl-12 pr-4 py-2.5 rounded-xl bg-cream/40 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border font-mono font-bold text-sm text-forest dark:text-cream"
-                />
-              </div>
-              <div className="flex justify-between items-center text-[10px] text-sage font-mono font-semibold pt-0.5">
-                <span>Format Standar:</span>
-                <span className="font-bold text-forest dark:text-cream">{formatRupiah(budget.emergencyFund)}</span>
-              </div>
+              <RupiahInput
+                value={budget.emergencyFund}
+                onChange={(val) => updateBudget('emergencyFund', val)}
+              />
             </div>
           </div>
 
