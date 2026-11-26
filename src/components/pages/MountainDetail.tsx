@@ -33,6 +33,7 @@ import { INDONESIA_MOUNTAINS } from '../../data/mountains';
 import { usePlanner } from '../../context/PlannerContext';
 import { useAuth } from '../../context/AuthContext';
 import { fetchLiveBMKGWeather, MountainWeatherData, BMKG_MOUNTAIN_LOCATIONS } from '../../data/mountainWeatherBMKG';
+import { formatRupiah } from '../../utils/formatters';
 
 interface MountainDetailProps {
   mountainId: string;
@@ -276,7 +277,7 @@ export const MountainDetail: React.FC<MountainDetailProps> = ({
               <div>
                 <span className="text-summitDark/50 dark:text-cream/50 block">Tiket Simaksi</span>
                 <span className="font-bold text-forest dark:text-cream">
-                  {mountain.simaksiFee > 0 ? `Rp ${mountain.simaksiFee.toLocaleString('id-ID')}` : 'Gratis'}
+                  {mountain.simaksiFee > 0 ? formatRupiah(mountain.simaksiFee) : 'Gratis'}
                 </span>
               </div>
               <div>

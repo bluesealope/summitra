@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { usePlanner } from '../../context/PlannerContext';
 import { INDONESIA_MOUNTAINS } from '../../data/mountains';
+import { formatRupiah } from '../../utils/formatters';
 
 export const HikingPlanner: React.FC = () => {
   const { budget, updateBudget, totalBudget, hikingPlans, addHikingPlan } = usePlanner();
@@ -177,6 +178,10 @@ export const HikingPlanner: React.FC = () => {
                   className="w-full pl-12 pr-4 py-2.5 rounded-xl bg-cream/40 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border font-mono font-bold text-sm text-forest dark:text-cream"
                 />
               </div>
+              <div className="flex justify-between items-center text-[10px] text-sage font-mono font-semibold pt-0.5">
+                <span>Format Standar:</span>
+                <span className="font-bold text-forest dark:text-cream">{formatRupiah(budget.transportation)}</span>
+              </div>
             </div>
 
             {/* 2. Simaksi */}
@@ -192,6 +197,10 @@ export const HikingPlanner: React.FC = () => {
                   onChange={(e) => updateBudget('simaksiTicket', Number(e.target.value) || 0)}
                   className="w-full pl-12 pr-4 py-2.5 rounded-xl bg-cream/40 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border font-mono font-bold text-sm text-forest dark:text-cream"
                 />
+              </div>
+              <div className="flex justify-between items-center text-[10px] text-sage font-mono font-semibold pt-0.5">
+                <span>Format Standar:</span>
+                <span className="font-bold text-forest dark:text-cream">{formatRupiah(budget.simaksiTicket)}</span>
               </div>
             </div>
 
@@ -209,6 +218,10 @@ export const HikingPlanner: React.FC = () => {
                   className="w-full pl-12 pr-4 py-2.5 rounded-xl bg-cream/40 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border font-mono font-bold text-sm text-forest dark:text-cream"
                 />
               </div>
+              <div className="flex justify-between items-center text-[10px] text-sage font-mono font-semibold pt-0.5">
+                <span>Format Standar:</span>
+                <span className="font-bold text-forest dark:text-cream">{formatRupiah(budget.logistics)}</span>
+              </div>
             </div>
 
             {/* 4. Sewa Peralatan */}
@@ -224,6 +237,10 @@ export const HikingPlanner: React.FC = () => {
                   onChange={(e) => updateBudget('gearRental', Number(e.target.value) || 0)}
                   className="w-full pl-12 pr-4 py-2.5 rounded-xl bg-cream/40 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border font-mono font-bold text-sm text-forest dark:text-cream"
                 />
+              </div>
+              <div className="flex justify-between items-center text-[10px] text-sage font-mono font-semibold pt-0.5">
+                <span>Format Standar:</span>
+                <span className="font-bold text-forest dark:text-cream">{formatRupiah(budget.gearRental)}</span>
               </div>
             </div>
 
@@ -241,6 +258,10 @@ export const HikingPlanner: React.FC = () => {
                   className="w-full pl-12 pr-4 py-2.5 rounded-xl bg-cream/40 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border font-mono font-bold text-sm text-forest dark:text-cream"
                 />
               </div>
+              <div className="flex justify-between items-center text-[10px] text-sage font-mono font-semibold pt-0.5">
+                <span>Format Standar:</span>
+                <span className="font-bold text-forest dark:text-cream">{formatRupiah(budget.lodging)}</span>
+              </div>
             </div>
 
             {/* 6. Guide / Porter */}
@@ -257,6 +278,10 @@ export const HikingPlanner: React.FC = () => {
                   className="w-full pl-12 pr-4 py-2.5 rounded-xl bg-cream/40 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border font-mono font-bold text-sm text-forest dark:text-cream"
                 />
               </div>
+              <div className="flex justify-between items-center text-[10px] text-sage font-mono font-semibold pt-0.5">
+                <span>Format Standar:</span>
+                <span className="font-bold text-forest dark:text-cream">{formatRupiah(budget.guideOrPorter)}</span>
+              </div>
             </div>
 
             {/* 7. Dana Darurat */}
@@ -272,6 +297,10 @@ export const HikingPlanner: React.FC = () => {
                   onChange={(e) => updateBudget('emergencyFund', Number(e.target.value) || 0)}
                   className="w-full pl-12 pr-4 py-2.5 rounded-xl bg-cream/40 dark:bg-summitDark-light border border-sage-200 dark:border-summitDark-border font-mono font-bold text-sm text-forest dark:text-cream"
                 />
+              </div>
+              <div className="flex justify-between items-center text-[10px] text-sage font-mono font-semibold pt-0.5">
+                <span>Format Standar:</span>
+                <span className="font-bold text-forest dark:text-cream">{formatRupiah(budget.emergencyFund)}</span>
               </div>
             </div>
           </div>
@@ -303,7 +332,7 @@ export const HikingPlanner: React.FC = () => {
                 Total Estimasi Anggaran
               </span>
               <p className="font-display text-3xl sm:text-4xl font-black text-white mt-1">
-                Rp {totalBudget.toLocaleString('id-ID')}
+                {formatRupiah(totalBudget)}
               </p>
             </div>
 
@@ -329,7 +358,7 @@ export const HikingPlanner: React.FC = () => {
                 Estimasi Patungan Per Orang
               </span>
               <p className="font-display text-2xl font-bold text-amber-300">
-                Rp {costPerPerson.toLocaleString('id-ID')}
+                {formatRupiah(costPerPerson)}
               </p>
               <p className="text-[10px] text-cream/70">
                 *Dihitung dari total keseluruhan dibagi {teamSize} pendaki.
@@ -361,7 +390,7 @@ export const HikingPlanner: React.FC = () => {
                       <p className="text-[10px] text-sage">{plan.teamSize} Orang • {plan.targetDate}</p>
                     </div>
                     <span className="font-mono font-bold text-forest dark:text-cream text-xs">
-                      Rp {(plan.budget.transportation + plan.budget.simaksiTicket + plan.budget.logistics + plan.budget.gearRental + plan.budget.lodging + plan.budget.guideOrPorter + plan.budget.emergencyFund).toLocaleString('id-ID')}
+                      {formatRupiah(plan.budget.transportation + plan.budget.simaksiTicket + plan.budget.logistics + plan.budget.gearRental + plan.budget.lodging + plan.budget.guideOrPorter + plan.budget.emergencyFund)}
                     </span>
                   </div>
                 ))}

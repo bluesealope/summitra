@@ -72,9 +72,9 @@ export const AIAssistant: React.FC = () => {
 
     if (q.includes('biaya') || q.includes('budget') || q.includes('ongkos')) {
       return `Berikut panduan **Estimasi Budget Pendakian Gunung di Indonesia**:\n
-- **Backpacker / Mandiri:** Rp 250.000 - Rp 450.000 / orang (Transportasi lokal, Simaksi Rp 25.000 - Rp 50.000, logistik mandiri).\n
-- **Standar Tim (3-4 orang):** Rp 600.000 - Rp 950.000 / orang (Sewa mobil/carter, homestay basecamp, makanan bergizi, gas kompor).\n
-- **Luar Pulau (Kerinci / Rinjani / Binaiya):** Rp 2.500.000 - Rp 6.000.000 / orang (Termasuk tiket pesawat, charter kendaraan, dan jasa porter).\n\nAnda juga bisa menggunakan fitur **Hiking Budget Calculator** di menu Planner untuk rincian otomatis!`;
+- **Backpacker / Mandiri:** Rp 250.000,00 - Rp 450.000,00 / orang (Transportasi lokal, Simaksi Rp 25.000,00 - Rp 50.000,00, logistik mandiri).\n
+- **Standar Tim (3-4 orang):** Rp 600.000,00 - Rp 950.000,00 / orang (Sewa mobil/carter, homestay basecamp, makanan bergizi, gas kompor).\n
+- **Luar Pulau (Kerinci / Rinjani / Binaiya):** Rp 2.500.000,00 - Rp 6.000.000,00 / orang (Termasuk tiket pesawat, charter kendaraan, dan jasa porter).\n\nAnda juga bisa menggunakan fitur **Hiking Budget Calculator** di menu Planner untuk rincian otomatis dengan format standar perbankan Indonesia!`;
     }
 
     if (q.includes('pemula') || q.includes('beginner')) {

@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { INDONESIA_MOUNTAINS, REGIONS_LIST } from '../../data/mountains';
 import { DifficultyLevel, TrailStatus } from '../../types';
+import { formatRupiah } from '../../utils/formatters';
 
 interface ExploreMountainsProps {
   setActivePage: (page: string) => void;
@@ -272,7 +273,7 @@ export const ExploreMountains: React.FC<ExploreMountainsProps> = ({ setActivePag
                 <div>
                   <span className="text-[10px] text-summitDark/50 dark:text-cream/50 block">Tiket Simaksi</span>
                   <span className="font-bold text-forest dark:text-cream">
-                    {mountain.simaksiFee > 0 ? `Rp ${mountain.simaksiFee.toLocaleString('id-ID')}` : 'Gratis'}
+                    {mountain.simaksiFee > 0 ? formatRupiah(mountain.simaksiFee) : 'Gratis'}
                   </span>
                 </div>
                 <button

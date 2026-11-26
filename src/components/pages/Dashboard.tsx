@@ -23,6 +23,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { usePlanner } from '../../context/PlannerContext';
 import { INDONESIA_MOUNTAINS } from '../../data/mountains';
+import { formatRupiah } from '../../utils/formatters';
 
 interface DashboardProps {
   setActivePage: (page: string) => void;
@@ -31,7 +32,7 @@ interface DashboardProps {
 
 export const Dashboard: React.FC<DashboardProps> = ({ setActivePage, setSelectedMountainId }) => {
   const { profile } = useAuth();
-  const { passportStamps, achievements, gearList, toggleGearItem, totalBudget } = usePlanner();
+  const { passportStamps, achievements, gearList, toggleGearItem, totalBudget, budget } = usePlanner();
 
   const totalElevation = passportStamps.reduce((acc, s) => acc + s.heightMdpl, 0);
   const checkedGearCount = gearList.filter(g => g.isChecked).length;
@@ -334,21 +335,21 @@ export const Dashboard: React.FC<DashboardProps> = ({ setActivePage, setSelected
             <div>
               <p className="text-xs text-summitDark/60 dark:text-cream/60">Estimasi Total Anggaran</p>
               <p className="font-display text-2xl font-black text-forest dark:text-cream">
-                Rp {totalBudget.toLocaleString('id-ID')}
+                {formatRupiah(totalBudget)}
               </p>
             </div>
             <div className="space-y-2 text-xs border-t border-sage-100 dark:border-summitDark-border pt-3">
               <div className="flex justify-between text-summitDark/70 dark:text-cream/70">
                 <span>Transportasi</span>
-                <span className="font-mono font-bold">Rp 450.000</span>
+                <span className="font-mono font-bold">{formatRupiah(budget.transportation)}</span>
               </div>
               <div className="flex justify-between text-summitDark/70 dark:text-cream/70">
                 <span>Simaksi & Logistik</span>
-                <span className="font-mono font-bold">Rp 330.000</span>
+                <span className="font-mono font-bold">{formatRupiah(budget.simaksiTicket + budget.logistics)}</span>
               </div>
               <div className="flex justify-between text-summitDark/70 dark:text-cream/70">
                 <span>Guide & Porter</span>
-                <span className="font-mono font-bold">Rp 350.000</span>
+                <span className="font-mono font-bold">{formatRupiah(budget.guideOrPorter)}</span>
               </div>
             </div>
             <button
