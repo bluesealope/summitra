@@ -17,7 +17,8 @@ import {
   CloudSun,
   Flame,
   CheckSquare,
-  Square
+  Square,
+  Camera
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { usePlanner } from '../../context/PlannerContext';
@@ -50,11 +51,21 @@ export const Dashboard: React.FC<DashboardProps> = ({ setActivePage, setSelected
       {/* 1. Top Welcome Banner */}
       <div className="rounded-3xl bg-forest dark:bg-summitDark-card border border-forest-600 dark:border-summitDark-border p-6 sm:p-8 text-cream flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
         <div className="flex items-center gap-5">
-          <img 
-            src={profile?.avatarUrl || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"}
-            alt="Profile Avatar"
-            className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-sage-400 shadow-md"
-          />
+          <div 
+            onClick={() => setActivePage('profile')}
+            title="Klik untuk mengganti foto profil dengan wajah Anda"
+            className="relative group cursor-pointer shrink-0"
+          >
+            <img 
+              src={profile?.avatarUrl || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"}
+              alt="Profile Avatar"
+              className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-sage-400 shadow-md transition-transform group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-black/50 rounded-2xl opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center transition-opacity text-white text-[9px] font-bold gap-0.5">
+              <Camera className="w-4 h-4" />
+              <span>Ganti Foto</span>
+            </div>
+          </div>
           <div>
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-sage/20 text-sage-300 text-[10px] font-bold uppercase tracking-wider mb-1">
               <Sparkles className="w-3 h-3 text-amber-300" />
