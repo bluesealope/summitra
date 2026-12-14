@@ -111,7 +111,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ setActivePage, setSele
           {/* Quick Stats Banner */}
           <div className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto pt-8 border-t border-cream/15">
             <div className="p-3 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/5">
-              <p className="font-display text-3xl sm:text-4xl font-extrabold text-white">50+</p>
+              <p className="font-display text-3xl sm:text-4xl font-extrabold text-white">{INDONESIA_MOUNTAINS.length}</p>
               <p className="text-xs text-sage-300 font-medium uppercase mt-1">Gunung Terdata</p>
             </div>
             <div className="p-3 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/5">
@@ -369,7 +369,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ setActivePage, setSele
               onClick={() => setActivePage('explore')}
               className="px-8 py-4 rounded-xl border border-cream/30 hover:bg-cream/10 text-white font-bold text-xs uppercase tracking-wider transition-colors"
             >
-              Lihat Katalog 50+ Gunung
+              Lihat Katalog {INDONESIA_MOUNTAINS.length} Gunung
             </button>
           </div>
         </div>
