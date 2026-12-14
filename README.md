@@ -1,33 +1,35 @@
 # SUMMITRA — MOUNTAIN & HIKING EXPLORER
 > ### *"RISE ABOVE LIMITS."*
 
-SUMMITRA adalah platform digital penjelajah gunung terlengkap di Indonesia yang dirancang untuk pendaki modern. Menyediakan katalog gunung se-Indonesia, Mountain Passport digital, navigasi jalur (Trail Navigator), Smart Gear Checklist, kalkulator anggaran pendakian (Hiking Budget), informasi cuaca puncak real-time, protokol darurat & SOS SAR, asisten AI pendakian, serta komunitas pecinta alam.
+SUMMITRA adalah platform ekosistem digital bagi pendaki gunung di Indonesia. Dirancang untuk menemani pendaki mulai dari tahap perencanaan sebelum berangkat, navigasi dan keselamatan selama di jalur, hingga pencatatan prestasi serta berbagi cerita pengalaman setelah turun gunung.
 
 ---
 
-## 🏔️ Fitur Unggulan
+## 🏔️ Fitur Utama
 
-1. **Database Gunung Se-Indonesia (50+ Gunung):**
-   - Meliputi The Seven Summits of Indonesia, gunung berapi aktif, dan jalur populer di Jawa Barat, Jawa Tengah, Jawa Timur, Sumatera, Bali, NTB, NTT, Kalimantan, Sulawesi, Maluku, hingga Papua.
-   - Filter cerdas berdasarkan pulau/wilayah, tingkat kesulitan, ketinggian MDPL, dan status gunung api.
-2. **Mountain Passport Digital:**
-   - Pencatatan resmi paspor digital untuk merekam riwayat pendakian yang berhasil diselesaikan lengkap dengan stempel verifikasi, tanggal, ketinggian kumulatif, dan foto dokumentasi.
-3. **Hiking Budget Calculator:**
-   - Hitung estimasi biaya pendakian otomatis (transportasi, tiket Simaksi, logistik, sewa tenda, homestay, porter/guide, dan dana darurat). Dilengkapi kalkulator patungan per anggota tim.
-4. **Smart Gear Checklist (6 Kategori):**
-   - Checklist perlengkapan standar ekspedisi (*Clothing, Navigation, Camping Equipment, Food & Drink, First Aid, Personal Items*) dengan progress bar kesiapan dan kalkulasi bobot tas carrier.
-5. **Trail Navigator & Topografi:**
-   - Panduan titik pos pendakian, koordinat basecamp GPS, sumber mata air, dan estimasi jam tempuh.
-6. **Weather Information (Real-Time):**
-   - Data suhu puncak, kecepatan angin, kelembaban, dan prakiraan cuaca 5 hari kedepan langsung dari Open-Meteo API.
-7. **Emergency & Safety Protocols:**
-   - Akses cepat nomor darurat BASARNAS (115), SOP medis penanganan hipotermia, protokol tersesat (S.T.O.P), dan kode sinyal peluit darurat.
-8. **SUMMITRA AI Hiking Assistant:**
-   - Asisten cerdas untuk konsultasi logistik, rute pemula, dan tips keselamatan gunung.
-9. **Komunitas & Summit Moments:**
-   - Forum diskusi interaktif pendaki dan galeri dokumentasi foto puncak.
-10. **Summit Achievements (Badges):**
-    - Sistem badge pencapaian (*First Summit, Mountain Explorer, Seven Summits, Trail Master, Adventure Legend*).
+1. **Database 31 Gunung Indonesia:**
+   - Mencakup The Seven Summits of Indonesia (Puncak Jaya/Carstensz, Kerinci, Rinjani, Semeru, Latimojong, Bukit Raya, Binaiya) serta gunung ikonik di Jawa, Sumatera, Bali, NTB, NTT, Kalimantan, Sulawesi, Maluku, hingga Papua (termasuk Gunung Luhur Sukamakmur Bogor).
+   - Dilengkapi foto lanskap asli, informasi elevasi (MDPL), tarif Simaksi, fasilitas basecamp, musim terbaik, aturan pengelola, serta filter wilayah, tingkat kesulitan, dan status jalur.
+2. **Prakiraan Cuaca Resmi BMKG Real-Time:**
+   - Terintegrasi dengan API Terbuka BMKG (`api.bmkg.go.id`) menggunakan kode wilayah desa/kecamatan (`adm4`) masing-masing basecamp.
+   - Menghitung estimasi suhu puncak menggunakan model *Atmospheric Lapse Rate* (-0,65°C per 100 m kenaikan elevasi), lengkap dengan arah/kecepatan angin, tutupan awan, prakiraan 3 hari per 3 jam, serta penanda khusus **Summit Window** (02:00–05:00 WIB).
+3. **Trail Navigator & Topografi (Peta Leaflet + Profil Elevasi + Export GPX):**
+   - Peta interaktif berbasis Leaflet, pemilihan beberapa rute pendakian per gunung, daftar pos-ke-pos (*checkpoint*) asli lengkap dengan elevasi, jarak, estimasi durasi, dan jenis medan.
+   - Grafik profil elevasi topografi SVG dinamis dan fitur unduh file **`.gpx`** untuk navigasi offline.
+4. **Hiking Budget Calculator & Planner:**
+   - Kalkulator anggaran 7 pos biaya (Transportasi, Simaksi, Logistik, Sewa Alat, Homestay, Guide/Porter, Dana Darurat) dengan format input Rupiah berpemisah titik dan desimal sen (contoh: `8.000.000,00`).
+   - Preset cepat (*Ultralight, Standard, Luxury*), pembagian biaya patungan per anggota tim, dan penyimpanan rencana pendakian.
+5. **Profil Pendaki & Upload Foto Wajah Sendiri:**
+   - Pengaturan identitas pendaki, golongan darah, dan kontak darurat (*ICE Contact*) untuk kebutuhan Simaksi.
+   - Mendukung penggantian foto profil menggunakan **upload foto dari perangkat** atau **kamera selfie langsung** (*auto-crop* 400×400).
+6. **Cerita Pengalaman Pendaki & Komunitas:**
+   - Pendaki dapat menulis *trip report* pengalaman mendaki (rute yang ditempuh, kondisi sumber air, rating, tingkat kesulitan, foto, dan tips lapangan) langsung di halaman Detail Gunung maupun halaman Komunitas.
+7. **Mountain Passport Digital & Achievements:**
+   - Koleksi stempel digital untuk setiap puncak yang berhasil ditaklukkan, total akumulasi elevasi MDPL, galeri *Summit Moments*, dan lencana prestasi (*badges*).
+8. **Smart Gear Checklist & AI Hiking Assistant:**
+   - Daftar perlengkapan pendakian terstruktur dalam 6 kategori dengan *progress bar* kesiapan dan estimasi bobot carrier, serta asisten AI untuk konsultasi jalur, logistik, dan persiapan pendakian.
+9. **Emergency & Safety Protocols:**
+   - Panduan penanganan darurat (hipotermia, badai petir, protokol S.T.O.P saat tersesat), direktori kontak darurat SAR/BASARNAS, serta generator sinyal suara peluit darurat SOS berbasis Web Audio API.
 
 ---
 
@@ -36,20 +38,20 @@ SUMMITRA adalah platform digital penjelajah gunung terlengkap di Indonesia yang 
 - **Forest Green:** `#183D32` (Karakter alam mendalam, bold, petualangan)
 - **Sage Green:** `#82977B` (Aksen sekunder, badge aktif, status terverifikasi)
 - **Cream:** `#F4F1E8` (Latar belakang natural & nyaman di mata)
-- **Dark:** `#242B27` (Night Expedition - Dark Mode)
+- **Dark:** `#242B27` (Night Expedition — Dark Mode)
 - **White:** `#FFFFFF` (Elemen kartu bersih)
-- **Dark Mode & Light Mode:** Mendukung peralihan tema instan satu klik.
+- **Dark Mode & Light Mode:** Mendukung peralihan tema instan satu klik dan pencarian cepat (*Command Palette*).
 
 ---
 
 ## 💻 Teknologi yang Digunakan
 
-- **Frontend Core:** React 18 + TypeScript + Vite
-- **Styling:** Tailwind CSS (v3) dengan palet kustom SUMMITRA
-- **Icons:** Lucide Icons (`lucide-react`)
-- **Backend / Database Ready:** Supabase Client (`@supabase/supabase-js`)
-- **Weather API:** Open-Meteo Weather Service
-- **Interactive Animations:** Canvas Confetti
+- **Frontend Core:** React 18 + TypeScript + Vite 6
+- **Styling:** Tailwind CSS v3 + Google Fonts (`Plus Jakarta Sans` & `Space Grotesk`)
+- **Maps & Icons:** Leaflet (`leaflet`) + Lucide Icons (`lucide-react`)
+- **Weather Data:** API Terbuka Prakiraan Cuaca Resmi BMKG
+- **Backend / Database Ready:** Supabase Client (`@supabase/supabase-js`) dengan fallback penyimpanan lokal (`localStorage`)
+- **Interactive Effects:** Canvas Confetti & Web Audio API
 
 ---
 
@@ -66,28 +68,17 @@ SUMMITRA adalah platform digital penjelajah gunung terlengkap di Indonesia yang 
    ```
 4. Buka browser di alamat:
    ```
-   http://localhost:3000
+   http://127.0.0.1:3000
    ```
+   *(atau `http://localhost:3000`)*
 
 ---
 
-## ☁️ Cara Memasukkan ke GitHub & Deployment (Tanpa Vercel)
+## ☁️ Deployment (Non-Vercel)
 
-### 1. Upload ke Repository GitHub
-Aplikasi ini sudah dilengkapi `.gitignore` dan konfigurasi rapi:
-```bash
-git init
-git add .
-git commit -m "feat: initial release of SUMMITRA - Mountain & Hiking Explorer"
-git branch -M main
-git remote add origin https://github.com/USERNAME_ANDA/summitra.git
-git push -u origin main
-```
-
-### 2. Opsi Deployment Gratis (Non-Vercel)
-- **Netlify:** Sudah tersedia konfigurasi `netlify.toml`. Cukup hubungkan repo GitHub ke Netlify, dan klik Deploy!
-- **Cloudflare Pages:** Pilih framework preset `Vite`, build command `npm run build`, output directory `dist`.
-- **GitHub Pages:** Jalankan `npm run build` dan upload folder `dist` atau aktifkan GitHub Actions untuk GitHub Pages.
+- **Netlify:** Sudah tersedia konfigurasi `netlify.toml`. Build command: `npm run build`, publish directory: `dist`.
+- **Cloudflare Pages:** Pilih preset `Vite`, build command `npm run build`, output directory `dist`.
+- **GitHub Pages:** Jalankan `npm run build` dan deploy isi folder `dist`.
 
 ---
 
